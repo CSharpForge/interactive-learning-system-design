@@ -7,8 +7,8 @@ import './iso.css'
 
 const COS = 0.866
 const ROW = 48
-const TOP = 54
-const LIFE_Y = 150
+const TOP = 96
+const LIFE_Y = 196
 
 /** Machines in a row (drawn as small isometric blocks) with messages flowing between their lifelines. */
 export function SequenceScene({ state }: { state: SequenceState }) {
@@ -50,7 +50,7 @@ export function SequenceScene({ state }: { state: SequenceState }) {
       {state.actors.map((a, i) => {
         const proj = (x: number, y: number, z = 0) => ({ x: xs[i] + (x - y) * UNIT * COS, y: TOP + (x + y) * UNIT * 0.5 - z * UNIT * 0.9 })
         return (
-          <IsoBlock key={a.id} proj={proj} x={0} y={0} half={0.55} height={0.55} hue={a.hue} status={a.status} icon={a.icon} label={t(a.labelKey ?? `nodes.${a.id}`)} chip={chipText(t, a.chip)} />
+          <IsoBlock key={a.id} proj={proj} x={0} y={0} half={0.5} height={0.5} hue={a.hue} status={a.status} icon={a.icon} label={t(a.labelKey ?? `nodes.${a.id}`)} chip={chipText(t, a.chip)} gauge={a.gauge} note={chipText(t, a.note)} />
         )
       })}
     </svg>

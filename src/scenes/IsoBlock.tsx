@@ -1,5 +1,8 @@
+/* eslint-disable react-refresh/only-export-components -- scene helpers export geometry alongside components */
 import { Icon } from './Icon'
-import { poly, type Project } from './iso'
+import { ELL_X, ELL_Y, poly, type Project } from './iso'
+import { Box } from './kit'
+import { GLYPH, MODELS } from './models'
 import { chipWidth, labelWidth } from './labels'
 import type { Hue, Status } from '../story/types'
 
@@ -23,29 +26,7 @@ function Badge({ status, cx, cy }: BadgeProps) {
   )
 }
 
-const SLOTS = [
-  [-0.32, -0.2], [0, -0.2], [0.32, -0.2],
-  [-0.32, 0.2], [0, 0.2], [0.32, 0.2],
-]
-
-function Cubes({ count, proj, x, y, z }: { count: number; proj: Project; x: number; y: number; z: number }) {
-  const s = 0.13, h = 0.22
-  const slots = SLOTS.slice(0, Math.min(count, SLOTS.length)).sort((a, b) => a[0] + a[1] - (b[0] + b[1]))
-  return (
-    <g className="cubes">
-      {slots.map(([dx, dy], i) => {
-        const p = (a: number, b: number, c: number) => proj(x + dx + a, y + dy + b, z + c)
-        return (
-          <g key={i}>
-            <polygon className="cube__l" points={poly([p(-s, s, h), p(s, s, h), p(s, s, 0), p(-s, s, 0)])} />
-            <polygon className="cube__r" points={poly([p(s, s, h), p(s, -s, h), p(s, -s, 0), p(s, s, 0)])} />
-            <polygon className="cube__t" points={poly([p(-s, -s, h), p(s, -s, h), p(s, s, h), p(-s, s, h)])} />
-          </g>
-        )
-      })}
-    </g>
-  )
-}
+const STACK_SLOTS: [number, number][] = [[-0.5, 0.66], [-0.2, 0.66], [0.1, 0.66], [0.66, -0.45], [0.66, -0.15], [0.66, 0.15]]
 
 export interface BlockProps {
   proj: Project
@@ -59,43 +40,91 @@ export interface BlockProps {
   label: string
   chip?: string
   stack?: number
+  /** A live gauge above the model, in percent. */
+  gauge?: number | null
+  /** A short pill above the model, in a warning style when the node is failing. */
+  note?: string
 }
 
-export function IsoBlock({ proj, x, y, half: S, height: H, hue, status, icon, label, chip, stack }: BlockProps) {
-  const p = (dx: number, dy: number, z: number) => proj(x + dx, y + dy, z)
-  const top = [p(-S, -S, H), p(S, -S, H), p(S, S, H), p(-S, S, H)]
-  const left = [p(-S, S, H), p(S, S, H), p(S, S, 0), p(-S, S, 0)]
-  const right = [p(S, S, H), p(S, -S, H), p(S, -S, 0), p(S, S, 0)]
-  const c = proj(x, y, H)
-  const front = p(S, S, 0)
+/** Everything a node needs: platform, 3D model, jobs piled beside it, pills, badge and labels. */
+export const GAUGE_W = 88
+export const platformExtent = (half: number) => 0.88 * (half / 0.65) * 2 * 34.64 + 6
+
+export function IsoBlock({ proj, x, y, half: S, hue, status, icon, label, chip, stack, gauge, note }: BlockProps) {
+  const k = S / 0.65
+  const p = (dx: number, dy: number, dz: number) => proj(x + dx * k, y + dy * k, dz * k)
+  const entry = (icon && MODELS[icon]) || GLYPH
+  const Model = entry.Model
+  const topPt = p(0, 0, entry.H)
+  const front = p(0.88, 0.88, -0.14)
   const w = labelWidth(label)
   const cw = chip ? chipWidth(chip) : 0
+  const R = 0.88, T = 0.14
+
+  const top = [p(-R, -R, 0), p(R, -R, 0), p(R, R, 0), p(-R, R, 0)]
+  const left = [p(-R, R, 0), p(R, R, 0), p(R, R, -T), p(-R, R, -T)]
+  const right = [p(R, R, 0), p(R, -R, 0), p(R, -R, -T), p(R, R, -T)]
+  const rim = [p(-0.78, -0.78, 0), p(0.78, -0.78, 0), p(0.78, 0.78, 0), p(-0.78, 0.78, 0)]
+  const shadow = p(0, 0, -T)
+
+  let pillY = topPt.y - 22
+  const gaugePct = gauge ?? null
+  const tone = gaugePct === null ? 'ok' : gaugePct >= 90 ? 'bad' : gaugePct >= 70 ? 'warn' : 'ok'
+  const noteW = note ? chipWidth(note) + 14 : 0
+
   return (
-    <g className={`iso iso--${hue}`} data-status={status}>
-      <polygon className="iso__face iso__left" points={poly(left)} />
-      <polygon className="iso__face iso__right" points={poly(right)} />
-      <polygon className="iso__face iso__top" points={poly(top)} />
-      {status === 'running' && <polygon className="iso__pulse" points={poly(top)} />}
-      {stack !== undefined ? (
-        <Cubes count={stack} proj={proj} x={x} y={y} z={H} />
-      ) : (
-        icon && (
-          <g transform={`translate(${c.x - 13} ${c.y - 13}) scale(1.08)`} className="iso__icon">
-            <Icon name={icon} size={24} />
+    <g className={`iso node iso--${hue}`} data-status={status}>
+      <ellipse className="plat__shadow" cx={shadow.x + 4} cy={shadow.y + 7} rx={ELL_X * 0.98 * k} ry={ELL_Y * 0.98 * k * 1.1} />
+      <polygon className="plat plat__l" points={poly(left)} />
+      <polygon className="plat plat__r" points={poly(right)} />
+      <polygon className="plat plat__t" points={poly(top)} />
+      <polygon className="plat__rim" points={poly(rim)} />
+      {status === 'running' && <polygon className="plat__pulse" points={poly(top)} />}
+
+      <g className="model">
+        <Model p={p} status={status} icon={icon ?? ''} />
+      </g>
+
+      {stack !== undefined && stack > 0 && (
+        <g className="cubes">
+          {STACK_SLOTS.slice(0, Math.min(stack, 6)).map(([cx, cy], i) => (
+            <Box key={i} p={p} x0={cx - 0.11} x1={cx + 0.11} y0={cy - 0.11} y1={cy + 0.11} z0={0} z1={0.22} tone="hue" />
+          ))}
+        </g>
+      )}
+
+      {gaugePct !== null && (() => {
+        const yy = pillY
+        pillY -= 28
+        return (
+          <g className={`pill pill--gauge pill--${tone}`} transform={`translate(${topPt.x} ${yy})`}>
+            <rect className="pill__bg" x={-GAUGE_W / 2} y="-13" width={GAUGE_W} height="26" rx="13" />
+            <rect className="pill__track" x={-GAUGE_W / 2 + 12} y="-4" width="38" height="8" rx="4" />
+            <rect className="pill__fill" x={-GAUGE_W / 2 + 12} y="-4" width={Math.max(3, Math.min(100, gaugePct) * 0.38)} height="8" rx="4" />
+            <text x={GAUGE_W / 2 - 8} textAnchor="end" dominantBaseline="central">{Math.round(gaugePct)}%</text>
           </g>
         )
+      })()}
+      {note && (
+        <g className={`pill pill--note ${status === 'fail' ? 'pill--warn' : ''}`} transform={`translate(${topPt.x} ${pillY})`}>
+          <rect className="pill__bg" x={-noteW / 2} y="-13" width={noteW} height="26" rx="13" />
+          <text textAnchor="middle" dominantBaseline="central">{note}</text>
+        </g>
       )}
-      <g transform={`translate(${c.x} ${front.y + 21})`} className="iso__label">
+
+      <g transform={`translate(${topPt.x} ${front.y + 20})`} className="iso__label">
         <rect x={-w / 2} y="-15" width={w} height="30" rx="15" />
         <text textAnchor="middle" dominantBaseline="central">{label}</text>
       </g>
       {chip && (
-        <g transform={`translate(${c.x} ${front.y + 52})`} className="iso__chip">
+        <g transform={`translate(${topPt.x} ${front.y + 51})`} className="iso__chip">
           <rect x={-cw / 2} y="-12" width={cw} height="24" rx="12" />
           <text textAnchor="middle" dominantBaseline="central">{chip}</text>
         </g>
       )}
-      <Badge status={status} cx={top[1].x + 4} cy={top[1].y - 6} />
+      <Badge status={status} cx={topPt.x + 34} cy={Math.max(topPt.y, p(0, 0, 0.5).y - 26) + 6} />
     </g>
   )
 }
+
+export { Icon }

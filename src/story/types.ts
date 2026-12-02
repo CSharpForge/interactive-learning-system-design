@@ -10,17 +10,19 @@ export interface Chip { key: string; params?: TextParams }
 
 export interface Metric { id: string; n: number | null; unit: Unit; state: Status }
 
-export interface RouteNode { id: string; icon: string; hue: Hue; status: Status; chip?: Chip; labelKey?: string }
+/** A small live gauge (0-100+) shown above a node, e.g. CPU load. */
+export interface NodeExtras { gauge?: number; note?: Chip }
+export interface RouteNode extends NodeExtras { id: string; icon: string; hue: Hue; status: Status; chip?: Chip; labelKey?: string }
 export interface RouteState { kind: 'route'; nodes: RouteNode[]; at: number; commit: string }
 
-export interface FleetServer { id: string; icon?: string; hue: Hue; status: Status; chip?: Chip; stack?: number; traffic: number; labelKey?: string }
+export interface FleetServer extends NodeExtras { id: string; icon?: string; hue: Hue; status: Status; chip?: Chip; stack?: number; traffic: number; labelKey?: string }
 export interface FleetState {
   kind: 'fleet'
-  lb: { id: string; icon: string; hue: Hue; status: Status; chip?: Chip; labelKey?: string; stack?: number }
+  lb: NodeExtras & { id: string; icon: string; hue: Hue; status: Status; chip?: Chip; labelKey?: string; stack?: number }
   servers: FleetServer[]
 }
 /** Two or three machines side by side with messages flowing between their vertical lifelines. */
-export interface SeqActor { id: string; icon: string; hue: Hue; status: Status; chip?: Chip; labelKey?: string }
+export interface SeqActor extends NodeExtras { id: string; icon: string; hue: Hue; status: Status; chip?: Chip; labelKey?: string }
 export interface SeqMessage {
   /** Index of the sending and receiving actor. */
   from: number

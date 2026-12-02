@@ -1,5 +1,7 @@
 import { useTranslation } from 'react-i18next'
-import { IsoBlock } from './IsoBlock'
+import { GAUGE_W, IsoBlock, platformExtent } from './IsoBlock'
+import { Lane } from './Lane'
+import { GLYPH, MODELS } from './models'
 import { chipWidth, labelWidth } from './labels'
 import { makeProject, viewBoxFor } from './iso'
 import type { RouteState } from '../story/types'
@@ -15,8 +17,8 @@ export function RouteScene({ state }: { state: RouteState }) {
   const half = dense ? 0.55 : 0.65
   const height = dense ? 0.55 : 0.7
   const pos = state.nodes.map((_, i) => ({ x: gap * Math.ceil(i / 2), y: gap * Math.floor(i / 2) }))
-  const { project, height: viewH } = makeProject(pos, 100)
-  const total = viewH(dense ? 110 : 120)
+  const { project, height: viewH } = makeProject(pos, 142)
+  const total = viewH(dense ? 124 : 136)
 
   const grid: React.ReactNode[] = []
   const max = Math.ceil(Math.max(...pos.map((p) => Math.max(p.x, p.y)))) + 3
@@ -28,22 +30,22 @@ export function RouteScene({ state }: { state: RouteState }) {
   const lanes = state.nodes.slice(0, -1).map((node, i) => {
     const a = project(pos[i].x, pos[i].y), b = project(pos[i + 1].x, pos[i + 1].y)
     const s = state.nodes[i + 1].status
-    const lit = s === 'running' || s === 'ok' || s === 'fail'
-    return (
-      <g key={node.id} className={`lane ${lit ? 'lane--lit' : ''}`}>
-        <line className="lane__bed" x1={a.x} y1={a.y} x2={b.x} y2={b.y} />
-        <line className="lane__dash" x1={a.x} y1={a.y} x2={b.x} y2={b.y} />
-      </g>
-    )
+    return <Lane key={node.id} a={a} b={b} lit={s === 'running' || s === 'ok' || s === 'fail'} busy={s === 'running'} />
   })
 
-  const at = pos[Math.min(state.at, n - 1)]
-  const pk = project(at.x, at.y, height + 1.05)
+  const atIdx = Math.min(state.at, n - 1)
+  const at = pos[atIdx]
+  const atNode = state.nodes[atIdx]
+  const k = half / 0.65
+  const modelH = ((atNode.icon && MODELS[atNode.icon]) || GLYPH).H * k
+  // The packet floats above its node's model and any pills over it.
+  const pk = project(at.x, at.y, modelH + (atNode.gauge != null ? 0.85 : 0) + (atNode.note ? 0.85 : 0) + 0.8)
 
   // Crop the view to the drawing so it renders as large as the screen allows.
   const labels = state.nodes.map((node) => t(node.labelKey ?? `nodes.${node.id}`))
   const chips = state.nodes.map((node) => chipText(t, node.chip) ?? '')
-  const ext = state.nodes.map((_, i) => Math.max(50, labelWidth(labels[i]) / 2, chips[i] ? chipWidth(chips[i]) / 2 : 0) + 6)
+  const notes = state.nodes.map((node) => chipText(t, node.note) ?? '')
+  const ext = state.nodes.map((node, i) => Math.max(platformExtent(half), labelWidth(labels[i]) / 2, chips[i] ? chipWidth(chips[i]) / 2 : 0, node.gauge != null ? GAUGE_W / 2 : 0, notes[i] ? chipWidth(notes[i]) / 2 + 8 : 0) + 6)
   const xs = pos.map((p) => project(p.x, p.y).x)
   const mid = (Math.min(...xs) + Math.max(...xs)) / 2
   // The commit label opens toward the middle so it never leaves the drawing.
@@ -69,6 +71,8 @@ export function RouteScene({ state }: { state: RouteState }) {
           icon={node.icon}
           label={t(node.labelKey ?? `nodes.${node.id}`)}
           chip={chipText(t, node.chip)}
+          gauge={node.gauge}
+          note={notes[i] || undefined}
         />
       ))}
       <g className="packet" style={{ transform: `translate(${pk.x}px, ${pk.y}px)` }}>

@@ -44,7 +44,7 @@ function scaleStory(p: Params): Step[] {
     const errors = capacity >= traffic ? 0 : Math.round((1 - capacity / traffic) * 100)
     steps.push({
       key, tag,
-      scene: { kind: 'fleet', lb: { ...hub, status: errors > 0 ? 'fail' : 'idle' }, servers },
+      scene: { kind: 'fleet', lb: { ...hub, status: errors > 0 ? 'fail' : 'idle' }, servers: servers.map((s) => ({ ...s, gauge: s.status === 'fail' ? (servers.length === 1 && capacity > 0 ? 100 : undefined) : capacity > 0 ? Math.min(100, Math.round((traffic / capacity) * 100)) : undefined })) },
       metrics: [m('traffic', traffic, 'rps', 'ok'), m('capacity', capacity, 'rps', capacity === 0 ? 'fail' : capacity < traffic ? 'fail' : 'ok'), m('errors', errors, 'pct', errors > 0 ? 'fail' : 'ok'), m('cost', cost, 'x', 'ok')],
       params: { small: SMALL, errors },
     })
@@ -97,7 +97,7 @@ function balanceStory(p: Params): Step[] {
     const servers: FleetServer[] = loads.map((load, i) => ({
       id: `srv${i + 1}`, hue: 'sky', icon: 'server',
       status: sent === 0 ? 'idle' : final && load === max && max > avg * 1.5 ? 'fail' : load > 0 ? 'running' : 'idle',
-      stack: Math.min(load, 6), traffic: sent === 0 ? 0 : 1, chip: chip('chips.units', { n: load }),
+      stack: Math.min(load, 6), traffic: sent === 0 ? 0 : 1, chip: chip('chips.units', { n: load }), gauge: sent === 0 ? undefined : Math.min(100, Math.round((load / 8) * 100)),
     }))
     steps.push({
       key, tag, text,

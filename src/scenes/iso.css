@@ -1,4 +1,4 @@
-.iso-scene { display: block; width: 100%; max-height: 560px; margin-inline: auto; overflow: visible; }
+.iso-scene { display: block; width: 100%; max-height: 660px; margin-inline: auto; overflow: visible; }
 .iso-grid line { stroke: var(--line); stroke-width: 1; opacity: 0.55; }
 
 .lane__bed { stroke: var(--line); stroke-width: 14; stroke-linecap: round; transition: stroke var(--t-ui); }
@@ -75,3 +75,101 @@
 /* stack scene */
 .stack__leader { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 2 5; opacity: 0.6; }
 .iso[data-status='skipped'] .iso__face { stroke-dasharray: 5 4; }
+
+/* ================= rich nodes: platforms, models, pills ================= */
+.plat { stroke: var(--iso-stroke); stroke-width: 2.2; stroke-linejoin: round; }
+.plat__t { fill: var(--paper); }
+.plat__l { fill: var(--paper-2); }
+.plat__r { fill: var(--line); }
+.plat__shadow { fill: var(--ink); opacity: 0.1; }
+.plat__rim { fill: none; stroke: var(--line); stroke-width: 3; stroke-linejoin: round; transition: stroke var(--t-ui); pointer-events: none; }
+.node[data-status='ok'] .plat__rim { stroke: var(--ok); }
+.node[data-status='fail'] .plat__rim { stroke: var(--bad); }
+.node[data-status='running'] .plat__rim { stroke: var(--run); }
+.plat__pulse { fill: var(--run); stroke: none; opacity: 0; animation: glow 1.4s ease-in-out infinite; pointer-events: none; }
+.node[data-status='running'] .model { animation: bob 1.6s ease-in-out infinite; }
+.node[data-status='skipped'] { opacity: 0.45; }
+@keyframes bob { 50% { transform: translateY(-3px); } }
+
+.kb polygon, .kb path, .kb ellipse { stroke: var(--iso-stroke); stroke-width: 2; stroke-linejoin: round; }
+.kb__t { fill: var(--c-top); } .kb__l { fill: var(--c-left); } .kb__r { fill: var(--c-right); }
+.kb--white { --c-top: #ffffff; --c-left: #e8ecf8; --c-right: #cdd4ec; }
+.kb--dark { --c-top: #3b4470; --c-left: #2a3158; --c-right: #1d2244; }
+.led { stroke: var(--iso-stroke); stroke-width: 0.8; animation: blink 1.7s ease-in-out infinite; }
+.led--g { fill: #6df0a0; } .led--a { fill: #ffc857; } .led--b { fill: #6cb8ff; }
+.node[data-status='fail'] .led { fill: #ff6b5e; animation-duration: 0.7s; }
+.dt, .keys, .pin { stroke: var(--iso-stroke); stroke-width: 1.4; opacity: 0.5; fill: none; stroke-linecap: round; }
+.keys { stroke-dasharray: 2.5 2.5; stroke-width: 2; }
+.dt--strong { opacity: 0.8; stroke-width: 2; }
+.pin { stroke-width: 2.4; opacity: 0.9; }
+.dt-fill { fill: var(--iso-stroke); opacity: 0.25; stroke: none; }
+.bay { fill: var(--iso-stroke); opacity: 0.35; stroke: none; }
+.pad { fill: var(--c-right); stroke: var(--iso-stroke); stroke-width: 1; opacity: 0.8; }
+.screen { fill: #19203f; stroke: var(--iso-stroke); stroke-width: 1.4; }
+.screen--term { fill: #0f1a1c; }
+.code { stroke: #7ee0b0; stroke-width: 2.4; stroke-linecap: round; fill: none; opacity: 0.9; }
+.code--1 { stroke: #8fb8ff; } .code--2 { stroke: #ffd479; } .code--g { stroke: #5ff0a0; }
+.cursor { fill: #ffd479; animation: blink 1.2s steps(2) infinite; } .cursor--g { fill: #5ff0a0; }
+.tile { fill: #ff9d8a; stroke: none; } .tile--0 { fill: #7ee0b0; } .tile--1 { fill: #8fb8ff; }
+.plate { fill: #fff; opacity: 0.85; stroke: var(--iso-stroke); stroke-width: 1; }
+.die { fill: #19203f; stroke: none; opacity: 0.85; }
+.hdr { fill: var(--c-right); stroke: none; }
+.stripe { fill: #1d2244; stroke: none; } .gold { fill: #ffc857; stroke: var(--iso-stroke); stroke-width: 1; }
+.flash { fill: #ffc857; stroke: var(--iso-stroke); stroke-width: 1; }
+.lens { stroke: var(--iso-stroke); stroke-width: 2; } .lens--o { fill: #2a3158; } .lens--i { fill: #6cb8ff; } .lens__shine { fill: #fff; }
+.drop { fill: var(--ink); opacity: 0.12; stroke: none !important; } .drop--glyph { opacity: 0.18; }
+.ring { fill: none; stroke: var(--iso-stroke); stroke-width: 1.6; opacity: 0.45; }
+.shine { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; opacity: 0.65; }
+.node[data-status='fail'] .shine { opacity: 0.45; }
+
+.puff { fill: var(--c-top); stroke: none; } .puff--edge { fill: var(--iso-stroke); }
+.cloud > g { animation: drift 4.4s ease-in-out infinite; }
+.cloud__arrow { fill: none; stroke: var(--iso-stroke); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.55; }
+@keyframes drift { 50% { transform: translate(2px, -2px); } }
+
+.wave { fill: none; stroke: var(--run); stroke-width: 3; stroke-linecap: round; animation: wave 2s ease-in-out infinite; opacity: 0.2; }
+.wave--1 { animation-delay: 0.25s; } .wave--2 { animation-delay: 0.5s; }
+@keyframes wave { 40% { opacity: 1; } }
+
+.fig { animation: hop 2s ease-in-out infinite; }
+.fig__body { stroke: var(--iso-stroke); stroke-width: 1.8; } .fig__head { fill: #ffd9bf; stroke: var(--iso-stroke); stroke-width: 1.8; }
+.fig--0 .fig__body { fill: var(--sky-l); } .fig--1 .fig__body { fill: var(--peach-l); } .fig--2 .fig__body { fill: var(--mint-l); }
+.fig--3 .fig__body { fill: var(--violet-l); } .fig--4 .fig__body { fill: var(--butter-l); }
+@keyframes hop { 45% { transform: translateY(-2.5px); } }
+
+.globe__ball { fill: var(--c-top); stroke: var(--iso-stroke); stroke-width: 2.2; }
+.globe__line { fill: none; stroke: var(--iso-stroke); stroke-width: 1.3; opacity: 0.4; }
+.globe { animation: float 3.2s ease-in-out infinite; }
+.split path { fill: none; stroke: var(--iso-stroke); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0.8; }
+
+.glyph { animation: float 2.4s ease-in-out infinite; }
+.glyph__disc { fill: var(--c-top); } .glyph__ring { fill: none; stroke: var(--iso-stroke); stroke-width: 2.2; }
+.glyph__icon { color: var(--iso-stroke); }
+.node[data-status='fail'] .glyph__icon { color: #fff; }
+@keyframes float { 50% { transform: translateY(-4px); } }
+
+/* pills above the model */
+.pill__bg { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+.pill--gauge text, .pill--note text { fill: var(--ink); font: 700 14px var(--mono); }
+.pill__track { fill: var(--line); }
+.pill__fill { fill: var(--ok); transition: width var(--t-teach) var(--ease), fill var(--t-ui); }
+.pill--warn .pill__fill, .pill--bad .pill__fill { fill: var(--bad); }
+.pill--warn .pill__fill { fill: var(--bad); }
+.pill--warn .pill__fill { fill: #f0a030; }
+.pill--bad .pill__fill { fill: var(--bad); }
+.pill--bad .pill__bg, .pill--note.pill--warn .pill__bg { fill: color-mix(in srgb, var(--bad) 16%, var(--paper)); stroke: var(--bad); }
+.pill--note.pill--warn text { fill: var(--bad); }
+
+/* lanes: arrows and flowing packets */
+.lane__arrow { fill: var(--ink); opacity: 0.55; }
+.lane--lit .lane__arrow { opacity: 1; }
+.particle { fill: var(--accent); stroke: var(--ink); stroke-width: 1.8; }
+.particle--sq { fill: var(--paper); }
+
+@media (prefers-reduced-motion: reduce) {
+  .node .model, .led, .cursor, .wave, .fig, .globe, .glyph, .cloud > g, .plat__pulse { animation: none; }
+  .particle { display: none; }
+}
+
+/* fleet scenes are wide, so their small text is set a little larger to stay readable on phones */
+.iso-scene--fleet .iso__chip text { font-size: 14px; }

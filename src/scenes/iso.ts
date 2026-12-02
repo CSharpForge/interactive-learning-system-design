@@ -32,3 +32,7 @@ export function viewBoxFor(minX: number, maxX: number, height: number): string {
   const x = Math.floor(minX)
   return `${x} 0 ${Math.ceil(maxX) - x} ${Math.ceil(height)}`
 }
+
+/** Semi-axes of a floor circle of radius 1 under this projection. */
+export const ELL_X = UNIT * Math.sqrt(1.5)
+export const ELL_Y = UNIT * Math.SQRT1_2
