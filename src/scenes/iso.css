@@ -123,7 +123,7 @@
 .node[data-status='fail'] .shine { opacity: 0.45; }
 
 .puff { fill: var(--c-top); stroke: none; } .puff--edge { fill: var(--iso-stroke); }
-.cloud > g { animation: drift 4.4s ease-in-out infinite; }
+.cloud__bob { animation: drift 4.4s ease-in-out infinite; }
 .cloud__arrow { fill: none; stroke: var(--iso-stroke); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.55; }
 @keyframes drift { 50% { transform: translate(2px, -2px); } }
 
@@ -167,7 +167,7 @@
 .particle--sq { fill: var(--paper); }
 
 @media (prefers-reduced-motion: reduce) {
-  .node .model, .led, .cursor, .wave, .fig, .globe, .glyph, .cloud > g, .plat__pulse { animation: none; }
+  .node .model, .led, .cursor, .wave, .fig, .globe, .glyph, .cloud__bob, .plat__pulse { animation: none; }
   .particle { display: none; }
 }
 

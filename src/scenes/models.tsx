@@ -86,12 +86,12 @@ function Cloud({ p }: ModelProps) {
   return (
     <g className="cloud">
       <ellipse className="drop" cx={c.x} cy={p(0, 0, 0).y + 6} rx="34" ry="9" />
-      <g transform={`translate(${c.x} ${c.y})`}>
+      <g transform={`translate(${c.x} ${c.y})`}><g className="cloud__bob">
         {puffs.map(([x, y, r], i) => <circle key={`o${i}`} className="puff puff--edge" cx={x} cy={y} r={r + 2.2} />)}
         {puffs.map(([x, y, r], i) => <circle key={`f${i}`} className="puff" cx={x} cy={y} r={r} />)}
         <path className="shine" d="M-20 -4A14 14 0 0 1 -8 -16" />
         <path className="cloud__arrow" d="M-6 14v-7m-3 3l3-4 3 4M8 6v7m-3-3l3 4 3-4" />
-      </g>
+      </g></g>
     </g>
   )
 }
@@ -270,7 +270,7 @@ function Globe({ p }: ModelProps) {
     <>
       <Box p={p} x0={-0.4} x1={0.4} y0={-0.4} y1={0.4} z0={0} z1={0.1} tone="white" />
       <Box p={p} x0={-0.08} x1={0.08} y0={-0.08} y1={0.08} z0={0.1} z1={0.34} tone="dark" />
-      <g className="globe" transform={`translate(${c.x} ${c.y})`}>
+      <g transform={`translate(${c.x} ${c.y})`}><g className="globe">
         <circle className="globe__ball" r="25" />
         <ellipse className="globe__line" rx="9" ry="25" />
         <ellipse className="globe__line" rx="18" ry="25" />
@@ -278,7 +278,7 @@ function Globe({ p }: ModelProps) {
         <ellipse className="globe__line" rx="21" ry="5" cy="-12" />
         <ellipse className="globe__line" rx="21" ry="5" cy="12" />
         <path className="shine" d="M-16 -12A19 19 0 0 1 -4 -21" />
-      </g>
+      </g></g>
     </>
   )
 }
@@ -328,11 +328,11 @@ function Glyph({ p, icon }: ModelProps) {
         {(t, rx, ry) => <ellipse className="ring" cx={t.x} cy={t.y} rx={rx * 0.7} ry={ry * 0.7} />}
       </Cyl>
       <ellipse className="drop drop--glyph" cx={base.x} cy={base.y} rx={ELL_X * 0.3} ry={ELL_Y * 0.3} />
-      <g className="glyph" transform={`translate(${top.x} ${top.y})`}>
+      <g transform={`translate(${top.x} ${top.y})`}><g className="glyph">
         <circle className="glyph__disc" r="21" />
         <circle className="glyph__ring" r="21" />
         <g transform="translate(-14 -14) scale(1.17)" className="glyph__icon"><Icon name={icon} size={24} /></g>
-      </g>
+      </g></g>
     </>
   )
 }
