@@ -1,0 +1,208 @@
+{
+  "app": {
+    "title": "System Design",
+    "badge": "Interactive"
+  },
+  "nav": {
+    "lessons": "Lessons",
+    "close": "Close",
+    "done": "Completed",
+    "chapterLabel": "{{n}}. {{title}}",
+    "chapterNumber": "Chapter {{n}}",
+    "lessonOf": "Lesson {{n}} of {{total}}",
+    "overview": "Course overview",
+    "search": "Search lessons",
+    "noResults": "No lesson matches your search."
+  },
+  "lang": {
+    "label": "Language"
+  },
+  "home": {
+    "eyebrow": "Interactive course",
+    "title": "How big systems really work",
+    "sub": "Twelve short, visual lessons. Watch traffic hit servers, caches and databases on an isometric map, change a setting, and see what breaks.",
+    "start": "Start with lesson 1",
+    "continue": "Continue: {{title}}",
+    "progress": "{{done}} of {{total}} lessons completed",
+    "chapterProgress": "{{done}} of {{total}} done"
+  },
+  "theme": {
+    "toDark": "Switch to dark theme",
+    "toLight": "Switch to light theme"
+  },
+  "lesson": {
+    "minutes": "{{n}} min",
+    "level": "Beginner",
+    "steps": "{{n}} steps",
+    "notice": "Notice",
+    "notFound": "That lesson doesn't exist.",
+    "goHome": "Back to the course overview"
+  },
+  "controls": {
+    "play": "Play",
+    "pause": "Pause",
+    "reset": "Start over",
+    "back": "Back",
+    "next": "Next: {{title}}",
+    "nextLesson": "Next lesson: {{title}}",
+    "finished": "That's all for now",
+    "on": "On",
+    "off": "Off"
+  },
+  "stepper": {
+    "heading": "In this lesson",
+    "position": "Step {{n}} of {{total}}",
+    "whatChanged": "What changed",
+    "stepLabel": "Step {{n}}: {{title}}"
+  },
+  "scene": {
+    "route": "Isometric map of a system: each block is a part such as users, a load balancer, servers, a cache or a database, and a marker shows the request.",
+    "fleet": "Isometric map of one component connected to several others, with lanes showing where requests go.",
+    "sequence": "Diagram of machines with arrows showing the messages they send each other, in order.",
+    "stack": "Stack of slabs showing layers.",
+    "chart": "Chart of response time against load: flat at first, then shooting upward as the system fills up. A marker shows the current load."
+  },
+  "chart": {
+    "load": "Load (% of capacity)",
+    "latency": "Response time (ms)"
+  },
+  "metrics": {
+    "traffic": "Traffic",
+    "util": "Utilization",
+    "latency": "Response time",
+    "errors": "Failing",
+    "capacity": "Capacity",
+    "cost": "Cost",
+    "requests": "Requests",
+    "busiest": "Busiest",
+    "quietest": "Quietest",
+    "time": "Time",
+    "dbQueries": "DB queries",
+    "ttl": "TTL",
+    "staleWindow": "Stale for up to",
+    "dbReads": "DB reads per hour",
+    "waiting": "Waiting",
+    "writeMs": "Write time",
+    "copies": "Replicas up to date",
+    "lost": "Writes lost",
+    "users": "Users",
+    "biggest": "Biggest shard",
+    "imbalance": "Imbalance",
+    "keys": "Keys",
+    "moved": "Keys moved",
+    "movedPct": "Share moved",
+    "received": "Received",
+    "done": "Done",
+    "dropped": "Dropped",
+    "backlog": "Backlog",
+    "latencyShort": "Latency",
+    "appUtil": "App load",
+    "dbUtil": "DB load"
+  },
+  "units": {
+    "none": "—",
+    "count": "{{n}}",
+    "s": "{{n}} s",
+    "ms": "{{n}} ms",
+    "min": "{{n}} min",
+    "h": "{{n}} h",
+    "pct": "{{n}}%",
+    "x": "{{n}}×",
+    "B": "{{n}} B",
+    "rps": "{{n}} req/s"
+  },
+  "legend": {
+    "running": "busy",
+    "ok": "ok",
+    "fail": "failing",
+    "skipped": "not yet"
+  },
+  "tags": {
+    "trigger": "Start",
+    "build": "Step",
+    "test": "Check",
+    "deploy": "Change",
+    "problem": "Problem",
+    "idea": "Idea",
+    "result": "Result"
+  },
+  "nodes": {
+    "users": "Users",
+    "lb": "Load balancer",
+    "srv1": "Server 1",
+    "srv2": "Server 2",
+    "srv3": "Server 3",
+    "srv4": "Server 4",
+    "big": "Big server",
+    "app": "App server",
+    "cache": "Cache",
+    "db": "Database",
+    "primary": "Primary",
+    "replica1": "Replica 1",
+    "replica2": "Replica 2",
+    "router": "Router",
+    "shard1": "Shard 1",
+    "shard2": "Shard 2",
+    "shard3": "Shard 3",
+    "shard4": "Shard 4",
+    "queue": "Queue",
+    "worker1": "Worker 1",
+    "worker2": "Worker 2",
+    "worker3": "Worker 3",
+    "svc": "Your service",
+    "dep": "Payments"
+  },
+  "chips": {
+    "point": "{{u}}% · {{ms}} ms",
+    "units": "{{n}} units",
+    "sent": "{{n}} sent",
+    "askedFor": "profile 42",
+    "hasIt": "has it",
+    "empty": "empty",
+    "slow": "slow",
+    "untouched": "untouched",
+    "version": "v{{n}}",
+    "age": "{{n}} s old",
+    "stale": "stale",
+    "sees": "sees v{{n}}",
+    "expired": "expired",
+    "requests": "{{n}} requests",
+    "calm": "calm",
+    "busy": "busy",
+    "fresh": "fresh",
+    "overloaded": "overloaded",
+    "down": "down",
+    "keys": "{{n}} keys",
+    "notAdded": "not added",
+    "working": "working",
+    "idle": "idle",
+    "dropped": "dropped {{n}}",
+    "waiting": "waiting {{n}}",
+    "breakerOpen": "breaker open",
+    "breakerClosed": "breaker closed",
+    "testing": "testing",
+    "back": "back up",
+    "stuck": "stuck",
+    "util": "{{n}}%",
+    "hits": "{{n}}% hits",
+    "users": "{{n}} users"
+  },
+  "chapters": {
+    "scaling": {
+      "title": "Handling more traffic",
+      "blurb": "Why systems slow down before they break, how to add capacity, and how a load balancer shares the work."
+    },
+    "caching": {
+      "title": "Caching",
+      "blurb": "Keep answers close, know when they go stale, and stop a crowd from stampeding the database."
+    },
+    "data": {
+      "title": "Data at scale",
+      "blurb": "Copy data to survive crashes, split it across machines, and add machines without moving everything."
+    },
+    "reliability": {
+      "title": "Staying up",
+      "blurb": "Absorb spikes with queues, stop failures from spreading, and find the weakest part of a system."
+    }
+  }
+}

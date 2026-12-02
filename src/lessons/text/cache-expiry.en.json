@@ -1,0 +1,54 @@
+{
+  "title": "Expiry and stale data",
+  "body": "A cached copy can outlive the truth. Choose how long the cache may keep an entry and watch the trade-off between fresh data and database load.",
+  "notice": "Slide the lifetime past 50 seconds: the user now reads old data. Slide it down: reads to the database climb.",
+  "controls": {
+    "ttl": {
+      "label": "Cache lifetime (TTL)"
+    }
+  },
+  "steps": {
+    "cached": {
+      "short": "Cached",
+      "title": "The cache holds version 1",
+      "body": "A copy of the data was saved in the cache. It will be kept for {{ttl}} seconds before it expires.",
+      "changed": "TTL: {{ttl}} s"
+    },
+    "update": {
+      "short": "Update",
+      "title": "The database changes",
+      "body": "At second {{update}} someone updates the data to version 2. The cache does not know, and keeps serving version 1.",
+      "changed": "Database v2, cache v1"
+    },
+    "read": {
+      "short": "Read",
+      "title": "A user reads at second {{read}}",
+      "body": "The request goes to the cache first. Has the copy expired yet?",
+      "changed": "Read at {{read}} s"
+    },
+    "stale": {
+      "short": "Stale",
+      "title": "Stale: the user sees old data",
+      "body": "With a TTL of {{ttl}} seconds the copy is still valid, so the user gets version 1, {{window}} seconds after it changed.",
+      "changed": "Stale for {{window}} s"
+    },
+    "refresh": {
+      "short": "Expired",
+      "title": "Expired: fetch the new version",
+      "body": "The copy was only kept for {{ttl}} seconds, so it expired. The cache asks the database for the current data.",
+      "changed": "Cache refreshed"
+    },
+    "fresh": {
+      "short": "Fresh",
+      "title": "Fresh data",
+      "body": "The user sees version 2. A short TTL keeps data fresh but sends more reads to the database: {{reads}} per hour here.",
+      "changed": "DB reads: {{reads}} / hour"
+    },
+    "tradeoff": {
+      "short": "Trade-off",
+      "title": "A trade-off, not a fix",
+      "body": "A long TTL protects the database but shows old data. A short TTL stays fresh but costs reads. Pick it by how stale each piece of data may be.",
+      "changed": "{{reads}} DB reads per hour"
+    }
+  }
+}

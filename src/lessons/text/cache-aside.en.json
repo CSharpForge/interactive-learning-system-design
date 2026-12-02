@@ -1,0 +1,66 @@
+{
+  "title": "The cache-aside pattern",
+  "body": "Reading from a database is slow, so apps keep recent answers in a fast cache. Follow a request with and without the data cached.",
+  "notice": "A hit takes about 2 ms and never touches the database. A miss pays the full price once.",
+  "controls": {
+    "hit": {
+      "label": "Data already in the cache"
+    }
+  },
+  "steps": {
+    "ask": {
+      "short": "Ask",
+      "title": "A request for a profile",
+      "body": "The app needs user 42's profile. Reading from the database is slow, so the app checks the cache first.",
+      "changed": "Request: profile 42"
+    },
+    "get": {
+      "short": "GET",
+      "title": "GET: ask the cache",
+      "body": "The app sends the key to the cache, a fast in-memory store. Reads cost about {{cacheMs}} ms.",
+      "changed": "Cache asked"
+    },
+    "hit": {
+      "short": "HIT",
+      "title": "HIT: the cache has it",
+      "body": "The profile is already stored, so the app answers straight away: {{total}} ms in all, and the database never hears about it.",
+      "changed": "Time: {{total}} ms"
+    },
+    "miss": {
+      "short": "MISS",
+      "title": "MISS: the cache has nothing",
+      "body": "The profile is not in the cache yet, so the app must fetch it from the database.",
+      "changed": "Cache miss"
+    },
+    "query": {
+      "short": "QUERY",
+      "title": "QUERY: ask the database",
+      "body": "The database holds the truth but is slower: about {{dbMs}} ms for this read, and it can only serve so many at once.",
+      "changed": "DB queries: 1"
+    },
+    "row": {
+      "short": "ROW",
+      "title": "ROW: the database answers",
+      "body": "The app now has the profile and can respond.",
+      "changed": "Row received"
+    },
+    "set": {
+      "short": "SET",
+      "title": "SET: remember it for next time",
+      "body": "The app writes the profile into the cache before answering. This whole trip took {{total}} ms.",
+      "changed": "Time: {{total}} ms"
+    },
+    "whyHit": {
+      "short": "Why",
+      "title": "Fast and cheap",
+      "body": "Most reads in a busy system are repeats, so a cache absorbs the bulk of the traffic and the database stays calm.",
+      "changed": "DB queries: 0"
+    },
+    "whyMiss": {
+      "short": "Why",
+      "title": "Slow once, fast after",
+      "body": "Only the first request pays {{total}} ms. Everyone after gets the cached copy in about 2 ms, until it expires.",
+      "changed": "Next read: 2 ms"
+    }
+  }
+}

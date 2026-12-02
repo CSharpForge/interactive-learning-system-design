@@ -1,0 +1,91 @@
+/* Shared design language for all interactive learning apps:
+   "graph paper + ink". Cool paper, navy outlines, hard offset shadows,
+   pastel tags, isometric illustrated objects. An app may override --accent only. */
+:root {
+  --font: 'Space Grotesk Variable', system-ui, -apple-system, 'Segoe UI', 'Noto Sans', 'Noto Sans Arabic', sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --bg: #eef1fb;
+  --paper: #ffffff;
+  --paper-2: #f5f7ff;
+  --ink: #1b1f3b;
+  --ink-2: #4a5078;
+  --line: #c9d0ee;
+  --grid: rgba(27, 31, 59, 0.08);
+  --shadow-ink: #1b1f3b;
+
+  --accent: #d9660b;
+  --accent-soft: #fde3c8;
+  --cta: #8ae6b8;
+  --cta-ink: #10321f;
+  --ok: #17935c;
+  --bad: #e0483a;
+  --run: #4f6bed;
+
+  /* pastel tags */
+  --tag-peach: #ffd9cc;
+  --tag-mint: #c9f1de;
+  --tag-lilac: #e3defc;
+  --tag-sky: #d4e6ff;
+  --tag-butter: #fff0b8;
+
+  /* isometric block faces: top / left / right */
+  --iso-stroke: #1b1f3b;
+  --violet-t: #e0d6ff; --violet-l: #c3b0f7; --violet-r: #a891e8;
+  --butter-t: #ffedb0; --butter-l: #f8d774; --butter-r: #eac259;
+  --sky-t: #d2e3ff;    --sky-l: #a9c6f6;    --sky-r: #8fb1ec;
+  --peach-t: #ffd6cc;  --peach-l: #f7ab9d;  --peach-r: #e99380;
+  --mint-t: #c9f1dc;   --mint-l: #9fddb9;   --mint-r: #83cba2;
+  --red-t: #ff9b8f;    --red-l: #ef6a5b;    --red-r: #d9503f;
+
+  --fs-sm: 0.8125rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: clamp(1.9rem, 1.3rem + 2.4vw, 3rem);
+
+  --radius: 18px;
+  --radius-sm: 12px;
+  --border: 2px solid var(--ink);
+  --shadow: 4px 4px 0 var(--shadow-ink);
+  --shadow-sm: 2px 2px 0 var(--shadow-ink);
+
+  --t-ui: 160ms;
+  --t-teach: 750ms;
+  --ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #10132a; --paper: #191d3d; --paper-2: #212650; --ink: #e7eaff; --ink-2: #a3abd6;
+    --line: #343b6e; --grid: rgba(231, 234, 255, 0.08); --shadow-ink: #04050d;
+    --accent: #ffa24d; --accent-soft: #4a3220; --cta: #57d49d; --cta-ink: #07241a;
+    --ok: #4fd596; --bad: #ff7a6b; --run: #86a0ff;
+    --tag-peach: #5a3a38; --tag-mint: #21493c; --tag-lilac: #3a3570; --tag-sky: #26406d; --tag-butter: #5b4d22;
+    --iso-stroke: #05060f;
+    --violet-t: #7a66d1; --violet-l: #6350b8; --violet-r: #503f9d;
+    --butter-t: #d9b44a; --butter-l: #bb9633; --butter-r: #9c7c26;
+    --sky-t: #5b88d6;    --sky-l: #466fba;    --sky-r: #385a9c;
+    --peach-t: #e0836f;  --peach-l: #c56a58;  --peach-r: #a85646;
+    --mint-t: #4fb88a;   --mint-l: #3d9c72;   --mint-r: #2f8059;
+    --red-t: #ff7a6b;    --red-l: #de5a4b;    --red-r: #bb4234;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #10132a; --paper: #191d3d; --paper-2: #212650; --ink: #e7eaff; --ink-2: #a3abd6;
+  --line: #343b6e; --grid: rgba(231, 234, 255, 0.08); --shadow-ink: #04050d;
+  --accent: #ffa24d; --accent-soft: #4a3220; --cta: #57d49d; --cta-ink: #07241a;
+  --ok: #4fd596; --bad: #ff7a6b; --run: #86a0ff;
+  --tag-peach: #5a3a38; --tag-mint: #21493c; --tag-lilac: #3a3570; --tag-sky: #26406d; --tag-butter: #5b4d22;
+  --iso-stroke: #05060f;
+  --violet-t: #7a66d1; --violet-l: #6350b8; --violet-r: #503f9d;
+  --butter-t: #d9b44a; --butter-l: #bb9633; --butter-r: #9c7c26;
+  --sky-t: #5b88d6;    --sky-l: #466fba;    --sky-r: #385a9c;
+  --peach-t: #e0836f;  --peach-l: #c56a58;  --peach-r: #a85646;
+  --mint-t: #4fb88a;   --mint-l: #3d9c72;   --mint-r: #2f8059;
+  --red-t: #ff7a6b;    --red-l: #de5a4b;    --red-r: #bb4234;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-ui: 0ms; --t-teach: 0ms; }
+}

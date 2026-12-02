@@ -1,0 +1,69 @@
+{
+  "title": "Queues absorb spikes",
+  "body": "Work arrives in bursts but workers have a fixed speed. See what a queue does when eight requests land at once.",
+  "notice": "Turn the queue off and the extra requests are simply lost. With it on, nothing is lost: users just wait a little.",
+  "controls": {
+    "queue": {
+      "label": "Put a queue in front of the workers"
+    },
+    "workers": {
+      "label": "Workers"
+    }
+  },
+  "steps": {
+    "calm": {
+      "short": "Calm",
+      "title": "A quiet moment",
+      "body": "One request arrives at a time and a worker handles each straight away. Nothing waits.",
+      "changed": "Received: 1"
+    },
+    "burstQ": {
+      "short": "Burst",
+      "title": "A sudden burst",
+      "body": "{{burst}} requests arrive at the same instant, far more than the workers can do at once. The queue stores them in order.",
+      "changed": "Backlog: {{burst}}"
+    },
+    "workQ": {
+      "short": "Work",
+      "title": "Workers take jobs",
+      "body": "Each worker takes one job at a time from the queue. The backlog shrinks as they finish.",
+      "changed": "Working: {{workers}} at a time"
+    },
+    "drainQ": {
+      "short": "Drain",
+      "title": "The backlog drains",
+      "body": "The queue keeps handing out jobs as workers free up. Waiting is safe: nobody is turned away.",
+      "changed": "Backlog shrinking"
+    },
+    "emptyQ": {
+      "short": "Done",
+      "title": "Everything is done",
+      "body": "All {{burst}} jobs finished, none lost, after about {{ticks}} rounds. The queue turned a spike into a short wait.",
+      "changed": "Dropped: 0"
+    },
+    "burstN": {
+      "short": "Burst",
+      "title": "A sudden burst, no queue",
+      "body": "{{burst}} requests arrive together. With nowhere to wait, the workers can only take what they can handle right now.",
+      "changed": "Overwhelmed"
+    },
+    "dropN": {
+      "short": "Dropped",
+      "title": "The rest are dropped",
+      "body": "{{dropped}} of the {{burst}} requests are rejected and their users see errors.",
+      "changed": "Dropped: {{dropped}}"
+    },
+    "whyQ": {
+      "short": "Why",
+      "title": "Absorb spikes, smooth the load",
+      "body": "Queues decouple how fast work arrives from how fast it is done. Add workers and the same queue drains faster.",
+      "changed": "No work lost"
+    },
+    "whyN": {
+      "short": "Why",
+      "title": "Without a buffer, spikes become errors",
+      "body": "Capacity must cover the worst moment, or you lose requests. A queue lets you size for the average instead.",
+      "changed": "Work lost"
+    }
+  }
+}

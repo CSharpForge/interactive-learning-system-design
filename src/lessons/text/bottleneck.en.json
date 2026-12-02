@@ -1,0 +1,69 @@
+{
+  "title": "Find the bottleneck",
+  "body": "Design a small system and push traffic through it. Adjust servers, a cache and a replica until nothing is over capacity.",
+  "notice": "A system is only as strong as its first part to hit 100%. Fix that one, then look for the next.",
+  "controls": {
+    "traffic": {
+      "label": "Traffic"
+    },
+    "servers": {
+      "label": "App servers"
+    },
+    "cache": {
+      "label": "Add a cache"
+    },
+    "replica": {
+      "label": "Add a database replica"
+    }
+  },
+  "steps": {
+    "start": {
+      "short": "Start",
+      "title": "Traffic arrives",
+      "body": "{{traffic}} requests per second head into your system. Which part will give out first?",
+      "changed": "Traffic: {{traffic}} req/s"
+    },
+    "balance": {
+      "short": "Balance",
+      "title": "The balancer spreads it",
+      "body": "The load balancer shares requests across the app servers.",
+      "changed": "Even spread"
+    },
+    "app": {
+      "short": "App",
+      "title": "App servers",
+      "body": "Each app server handles 600 requests per second, so yours can serve {{appCap}} in total. That is {{appUtil}}% of their capacity.",
+      "changed": "App load: {{appUtil}}%"
+    },
+    "cache": {
+      "short": "Cache",
+      "title": "The cache absorbs reads",
+      "body": "About 85% of reads are answered by the cache, so only {{dbDemand}} requests per second continue to the database.",
+      "changed": "Cache hits: 85%"
+    },
+    "db": {
+      "short": "Database",
+      "title": "The database",
+      "body": "It can do {{dbCap}} requests per second and receives {{dbDemand}}. That is {{dbUtil}}% of its capacity.",
+      "changed": "DB load: {{dbUtil}}%"
+    },
+    "win": {
+      "short": "Holds",
+      "title": "Everything holds",
+      "body": "No part is above 100%. Real systems also keep headroom for failures and spikes.",
+      "changed": "No bottleneck"
+    },
+    "breaksApp": {
+      "short": "Breaks",
+      "title": "The app servers break first",
+      "body": "They are the first part past 100% of capacity. Add app servers, or reduce the traffic.",
+      "changed": "Bottleneck: app servers"
+    },
+    "breaksDb": {
+      "short": "Breaks",
+      "title": "The database breaks first",
+      "body": "It passes 100% of capacity before anything else. A cache or a replica takes load off the database.",
+      "changed": "Bottleneck: database"
+    }
+  }
+}

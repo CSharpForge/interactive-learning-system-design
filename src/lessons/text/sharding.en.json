@@ -1,0 +1,58 @@
+{
+  "title": "Sharding: splitting the data",
+  "body": "One database can only grow so far. Split users across four shards and see why the splitting rule matters.",
+  "notice": "Cubes show how many of the 12 users each shard holds. Compare the two rules.",
+  "controls": {
+    "strategy": {
+      "label": "Splitting rule",
+      "options": {
+        "range": "By first letter (range)",
+        "hash": "By hash of the id"
+      }
+    }
+  },
+  "steps": {
+    "start": {
+      "short": "Start",
+      "title": "One database is too big",
+      "body": "Twelve users' data must be split across four shards. The question is which user lives where.",
+      "changed": "4 shards, 12 users"
+    },
+    "route": {
+      "short": "Route",
+      "title": "A router picks the shard",
+      "body": "Every request names a user. The router applies a rule to decide which shard to ask.",
+      "changed": "Router decides"
+    },
+    "placeRange": {
+      "short": "Range",
+      "title": "Range: split by first letter",
+      "body": "Shard 1 takes A–F, shard 2 G–L, shard 3 M–R, shard 4 S–Z. Simple, and easy to reason about.",
+      "changed": "4 shards filled"
+    },
+    "placeHash": {
+      "short": "Hash",
+      "title": "Hash: scramble the id first",
+      "body": "The router hashes each user id and uses the result to pick a shard. Neighbouring names land on different shards.",
+      "changed": "4 shards filled"
+    },
+    "hotRange": {
+      "short": "Hot spot",
+      "title": "One shard is overloaded",
+      "body": "Names are not spread evenly: shard 3 holds {{biggest}} of 12 users ({{share}}%). It becomes a hot spot while shard 2 sits empty.",
+      "changed": "Biggest shard: {{biggest}}"
+    },
+    "evenHash": {
+      "short": "Even",
+      "title": "Evenly spread",
+      "body": "Hashing scatters users almost evenly: the biggest shard holds only {{biggest}} users, so no shard is overloaded.",
+      "changed": "Biggest shard: {{biggest}}"
+    },
+    "why": {
+      "short": "Why",
+      "title": "The cost of each choice",
+      "body": "Ranges make 'all users from A to C' easy to query. Hashing balances load but scatters neighbours, so range queries must ask every shard.",
+      "changed": "Balance vs range queries"
+    }
+  }
+}

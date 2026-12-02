@@ -1,0 +1,58 @@
+{
+  "title": "How a load balancer shares work",
+  "body": "Eight requests, four servers, and two of the jobs are much bigger than the rest. See how two strategies deal them out.",
+  "notice": "Each cube is one unit of work. Switch the strategy and compare the busiest server with the quietest.",
+  "controls": {
+    "algorithm": {
+      "label": "Strategy",
+      "options": {
+        "roundrobin": "Round robin",
+        "leastconn": "Least connections"
+      }
+    }
+  },
+  "steps": {
+    "start": {
+      "short": "Start",
+      "title": "Eight requests, four servers",
+      "body": "Most requests are small (1 unit of work) but two are big (5 units). The load balancer must decide who gets what.",
+      "changed": "Requests: 0"
+    },
+    "first": {
+      "short": "First 4",
+      "title": "The first four go out",
+      "body": "The balancer hands out requests one at a time. The cubes on each server show the work waiting there.",
+      "changed": "Requests: 4"
+    },
+    "all": {
+      "short": "All 8",
+      "title": "All eight are placed",
+      "body": "The rest follow. See how much work each server is holding now.",
+      "changed": "Requests: 8"
+    },
+    "resultRound": {
+      "short": "Result",
+      "title": "Round robin ignores job size",
+      "body": "It deals requests in turn: one server drew both big jobs and holds {{max}} units while another holds {{min}}. Everyone waits for the busiest.",
+      "changed": "Busiest: {{max}} units"
+    },
+    "resultLeast": {
+      "short": "Result",
+      "title": "Least connections follows the load",
+      "body": "It always picks the server with the least work, so the big jobs landed on different servers. The busiest holds only {{max}} units.",
+      "changed": "Busiest: {{max}} units"
+    },
+    "whyRound": {
+      "short": "Why",
+      "title": "Simple, but fair only when jobs are equal",
+      "body": "Round robin is cheap and works well when every request costs about the same. With mixed jobs it can pile work onto one unlucky server.",
+      "changed": "{{max}} vs {{min}} units"
+    },
+    "whyLeast": {
+      "short": "Why",
+      "title": "Smarter, a little more bookkeeping",
+      "body": "The balancer must track how busy each server is. That small cost pays off whenever requests differ in size or servers differ in speed.",
+      "changed": "Busiest {{max}}, quietest {{min}}"
+    }
+  }
+}

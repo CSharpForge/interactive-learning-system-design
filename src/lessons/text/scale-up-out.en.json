@@ -1,0 +1,64 @@
+{
+  "title": "Scale up or scale out?",
+  "body": "Traffic outgrows one server. Compare buying a bigger machine with adding more small ones, then break one and see who survives.",
+  "notice": "Compare the crash steps: one big server means total outage, while several small servers only lose a share of capacity.",
+  "controls": {
+    "strategy": {
+      "label": "Strategy",
+      "options": {
+        "up": "Scale up (one bigger server)",
+        "out": "Scale out (more servers)"
+      }
+    }
+  },
+  "steps": {
+    "start": {
+      "short": "Start",
+      "title": "One small server",
+      "body": "Traffic is 250 requests per second and one server handles up to {{small}}. It is working at 83% of its capacity.",
+      "changed": "Capacity: {{small}} req/s"
+    },
+    "grow": {
+      "short": "Growth",
+      "title": "Traffic triples",
+      "body": "Traffic jumps to 800 requests per second. One server cannot cope: about {{errors}}% of requests fail.",
+      "changed": "Failing: {{errors}}%"
+    },
+    "resize": {
+      "short": "Scale up",
+      "title": "Scale up: buy a bigger server",
+      "body": "Replace it with one machine three times as powerful. It copes, but big machines cost far more than three small ones: about 4 times as much.",
+      "changed": "Cost: 4×"
+    },
+    "crashBig": {
+      "short": "Crash",
+      "title": "The big server crashes",
+      "body": "Everything runs on one machine, so a single failure is a total outage. Every request fails until it is repaired.",
+      "changed": "Failing: 100%"
+    },
+    "limit": {
+      "short": "Limit",
+      "title": "The limits of scaling up",
+      "body": "There is a biggest machine you can buy, prices rise faster than power, and one machine is always a single point of failure.",
+      "changed": "One machine, one risk"
+    },
+    "add": {
+      "short": "Scale out",
+      "title": "Scale out: add more servers",
+      "body": "Put two more small servers behind a load balancer. Capacity triples and cost grows in a straight line: 3 times.",
+      "changed": "Cost: 3×"
+    },
+    "crashOne": {
+      "short": "Crash",
+      "title": "One server crashes",
+      "body": "The load balancer stops sending it traffic. Two servers remain, so capacity drops to 600 and about {{errors}}% of requests fail: a partial slowdown, not an outage.",
+      "changed": "Failing: {{errors}}%"
+    },
+    "spare": {
+      "short": "Spare",
+      "title": "Add a spare",
+      "body": "A fourth server restores the full 900 requests per second even with one broken. Scaling out buys capacity and resilience together.",
+      "changed": "Cost: 4×"
+    }
+  }
+}

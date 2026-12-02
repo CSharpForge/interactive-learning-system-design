@@ -1,0 +1,48 @@
+{
+  "title": "Why systems fall off a cliff",
+  "body": "A server answers quickly until it is almost full. Change its capacity and watch response time bend upward as traffic grows.",
+  "notice": "Stay left of the red zone: the last 10% of capacity costs far more response time than the first 70%.",
+  "controls": {
+    "capacity": {
+      "label": "Server capacity"
+    }
+  },
+  "steps": {
+    "idle": {
+      "short": "Idle",
+      "title": "A quiet server",
+      "body": "With no traffic the server answers at once. The curve shows how response time changes as load grows. Capacity here is {{capacity}} requests per second.",
+      "changed": "Load: 0%"
+    },
+    "light": {
+      "short": "Light",
+      "title": "Light traffic",
+      "body": "At {{traffic}} requests per second the server is {{util}}% busy. A request rarely waits behind another, so it takes about {{ms}} ms.",
+      "changed": "Response time: {{ms}} ms"
+    },
+    "busy": {
+      "short": "Busy",
+      "title": "Getting busy",
+      "body": "{{traffic}} requests per second is {{util}}% of capacity. Requests start to queue behind each other and the curve begins to lift.",
+      "changed": "Response time: {{ms}} ms"
+    },
+    "knee": {
+      "short": "Knee",
+      "title": "The knee of the curve",
+      "body": "At {{util}}% load a request takes {{ms}} ms: several times slower after only a modest rise in traffic. Queues now grow faster than they drain.",
+      "changed": "Response time: {{ms}} ms"
+    },
+    "over": {
+      "short": "Over",
+      "title": "Over capacity",
+      "body": "{{traffic}} requests per second is {{util}}% of what the server can do. The queue grows without limit, so about {{errors}}% of requests time out or fail.",
+      "changed": "Failing: {{errors}}%"
+    },
+    "why": {
+      "short": "Why",
+      "title": "Why plans leave headroom",
+      "body": "Response time does not rise in a straight line. Aim to stay below about {{safe}} requests per second (70% of capacity), and add capacity before the knee, not after.",
+      "changed": "Safe load: {{safe}} req/s"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import '../i18n'
+import { App } from './App'
+
+describe('App', () => {
+  beforeEach(() => {
+    window.scrollTo = () => {}
+    window.localStorage.clear()
+    window.location.hash = ''
+  })
+  afterEach(cleanup)
+
+  it('shows the course overview by default', () => {
+    render(<App />)
+    expect(screen.getByRole('heading', { level: 2, name: 'How big systems really work' })).toBeTruthy()
+  })
+
+  it('shows lesson 1 from the hash', () => {
+    window.location.hash = '#/system-design/1'
+    render(<App />)
+    expect(screen.getByRole('heading', { level: 2, name: 'Why systems fall off a cliff' })).toBeTruthy()
+  })
+
+  it('filters lessons with the search box', () => {
+    render(<App />)
+    const box = screen.getByRole('searchbox')
+    fireEvent.change(box, { target: { value: 'shard' } })
+    const menu = within(screen.getByRole('navigation', { hidden: true }))
+    expect(menu.getAllByRole('link', { hidden: true, name: /Sharding: splitting the data/ }).length).toBeGreaterThan(0)
+    expect(menu.queryByRole('link', { hidden: true, name: /Queues absorb spikes/ })).toBeNull()
+  })
+
+  it('shows the requested lesson from the hash', () => {
+    window.location.hash = '#/system-design/2'
+    render(<App />)
+    expect(screen.getByRole('heading', { level: 2, name: 'Scale up or scale out?' })).toBeTruthy()
+  })
+
+  it('handles an unknown lesson', () => {
+    window.location.hash = '#/system-design/99'
+    render(<App />)
+    expect(screen.getByText(/doesn't exist/)).toBeTruthy()
+  })
+})

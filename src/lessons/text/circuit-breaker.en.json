@@ -1,0 +1,66 @@
+{
+  "title": "The circuit breaker",
+  "body": "When a service you depend on fails, waiting on it can take you down too. See how a circuit breaker stops the damage from spreading.",
+  "notice": "Without a breaker, waiting calls pile up until your service has nothing left. With one, it fails fast and recovers.",
+  "controls": {
+    "breaker": {
+      "label": "Use a circuit breaker"
+    }
+  },
+  "steps": {
+    "healthy": {
+      "short": "Healthy",
+      "title": "Everything is working",
+      "body": "Users call your service, which calls a payment service. A call takes about 50 ms.",
+      "changed": "Response time: 50 ms"
+    },
+    "outage": {
+      "short": "Outage",
+      "title": "The payment service goes down",
+      "body": "Your calls to it now hang until a {{timeout}} second timeout. Each waiting call holds a connection or a thread.",
+      "changed": "Calls waiting: 2"
+    },
+    "trip": {
+      "short": "Trip",
+      "title": "The breaker trips",
+      "body": "After a few failures in a row the breaker opens. Your service stops calling the broken payment service at all.",
+      "changed": "Breaker: open"
+    },
+    "fast": {
+      "short": "Fast",
+      "title": "Fail fast, stay healthy",
+      "body": "Requests that need payments now get an immediate error instead of a long wait. Your service keeps serving everything else.",
+      "changed": "Response time: 5 ms"
+    },
+    "probe": {
+      "short": "Probe",
+      "title": "A careful test",
+      "body": "After a pause, the breaker lets a single test call through. This time the payment service answers.",
+      "changed": "Test call: ok"
+    },
+    "recover": {
+      "short": "Closed",
+      "title": "The breaker closes",
+      "body": "Normal traffic resumes. A breaker protects a struggling service from your retries, and protects you from its slowness.",
+      "changed": "Breaker: closed"
+    },
+    "pileup": {
+      "short": "Pile-up",
+      "title": "Waiting calls pile up",
+      "body": "Without a breaker every request still calls the broken service and waits {{timeout}} seconds. Waiting calls pile up: 12 and growing.",
+      "changed": "Calls waiting: 12"
+    },
+    "exhausted": {
+      "short": "Stuck",
+      "title": "Your service runs out of threads",
+      "body": "All its connections are stuck waiting. Now it cannot answer anything, even requests that never needed payments.",
+      "changed": "Response time: 30 s"
+    },
+    "cascade": {
+      "short": "Cascade",
+      "title": "A failure spreads",
+      "body": "One broken dependency took down a healthy service. This is a cascading failure, and breakers, timeouts and fallbacks exist to stop it.",
+      "changed": "2 services down"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "title": "Replication: copies that survive",
+  "body": "One copy of data is a risk. Copy it to replicas and decide when a write counts as safe: before or after the copies arrive.",
+  "notice": "Switch to synchronous: writes get slower, but the crash no longer loses anything.",
+  "controls": {
+    "mode": {
+      "label": "Replication mode",
+      "options": {
+        "async": "Asynchronous (fast)",
+        "sync": "Synchronous (safe)"
+      }
+    }
+  },
+  "steps": {
+    "start": {
+      "short": "Start",
+      "title": "A primary and two replicas",
+      "body": "All writes go to the primary, which copies them to the replicas. Every copy holds version 1 of the data.",
+      "changed": "3 copies in sync"
+    },
+    "write": {
+      "short": "Write",
+      "title": "A write arrives",
+      "body": "A client changes the data to version 2. The primary applies it first.",
+      "changed": "Primary: v2"
+    },
+    "ackAsync": {
+      "short": "Async",
+      "title": "Async: answer first, copy later",
+      "body": "The primary tells the client 'done' after {{async}} ms and sends the change to the replicas in the background. Fast, but the replicas still show version 1.",
+      "changed": "Write: {{async}} ms"
+    },
+    "replicateSync": {
+      "short": "Sync",
+      "title": "Sync: copy first, then answer",
+      "body": "The primary waits until both replicas confirm version 2, and only then tells the client. Safer, but the write took {{sync}} ms.",
+      "changed": "Write: {{sync}} ms"
+    },
+    "crashAsync": {
+      "short": "Crash",
+      "title": "The primary crashes",
+      "body": "It dies before the background copy arrives. The replicas never received version 2.",
+      "changed": "Primary: down"
+    },
+    "crashSync": {
+      "short": "Crash",
+      "title": "The primary crashes",
+      "body": "It dies, but both replicas already hold version 2, because the client was only told 'done' after they had it.",
+      "changed": "Primary: down"
+    },
+    "promoteAsync": {
+      "short": "Failover",
+      "title": "A replica takes over, one write is lost",
+      "body": "A replica becomes the new primary with version 1. The client was told its write succeeded, but it is gone.",
+      "changed": "Writes lost: 1"
+    },
+    "promoteSync": {
+      "short": "Failover",
+      "title": "A replica takes over, nothing is lost",
+      "body": "The new primary holds version 2. No acknowledged write disappeared.",
+      "changed": "Writes lost: 0"
+    },
+    "why": {
+      "short": "Why",
+      "title": "Choose by what a lost write costs",
+      "body": "Async suits things like view counts. Synchronous replication suits payments and anything you cannot afford to lose, at the price of slower writes.",
+      "changed": "Speed or safety"
+    }
+  }
+}

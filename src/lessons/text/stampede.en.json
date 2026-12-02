@@ -1,0 +1,54 @@
+{
+  "title": "The cache stampede",
+  "body": "A very popular entry expires, and a crowd arrives in the same instant. Watch what happens to the database, and how a lock calms it.",
+  "notice": "Turn the lock on and count the database queries: three identical ones become one.",
+  "controls": {
+    "lock": {
+      "label": "One request rebuilds, others wait"
+    }
+  },
+  "steps": {
+    "expire": {
+      "short": "Expire",
+      "title": "A popular entry expires",
+      "body": "Thousands of users want the same item, so it sits in the cache all day. Then its time runs out, in a single moment.",
+      "changed": "Cache: expired"
+    },
+    "burst": {
+      "short": "Burst",
+      "title": "{{n}} requests miss at once",
+      "body": "Several app servers ask the cache in the same instant. All of them find nothing.",
+      "changed": "Requests waiting: 3"
+    },
+    "queryOpen": {
+      "short": "Queries",
+      "title": "Every request hits the database",
+      "body": "Each app server rebuilds the same entry on its own. Three identical, expensive queries arrive together.",
+      "changed": "DB queries: 3"
+    },
+    "resultOpen": {
+      "short": "Buckles",
+      "title": "The database buckles",
+      "body": "The same work done three times overloads it. Answers slow to about 900 ms, and the slowdown spreads to everything else using that database.",
+      "changed": "Response time: 900 ms"
+    },
+    "queryLock": {
+      "short": "Lock",
+      "title": "One request rebuilds, the rest wait",
+      "body": "A lock lets the first request fetch the data. The other two wait a moment instead of piling on.",
+      "changed": "DB queries: 1"
+    },
+    "resultLock": {
+      "short": "Calm",
+      "title": "One query serves everyone",
+      "body": "The first request stores the result in the cache and the waiting ones read it from there. The database did the work once.",
+      "changed": "Response time: 45 ms"
+    },
+    "why": {
+      "short": "Why",
+      "title": "Protect the hot spots",
+      "body": "Popular keys are where stampedes start. Locks, slightly staggered expiry times and refreshing early all stop a crowd from arriving together.",
+      "changed": "Popular keys need care"
+    }
+  }
+}

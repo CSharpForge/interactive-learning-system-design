@@ -1,0 +1,77 @@
+.iso-scene { display: block; width: 100%; max-height: 560px; margin-inline: auto; overflow: visible; }
+.iso-grid line { stroke: var(--line); stroke-width: 1; opacity: 0.55; }
+
+.lane__bed { stroke: var(--line); stroke-width: 14; stroke-linecap: round; transition: stroke var(--t-ui); }
+.lane__dash { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 2 9; stroke-linecap: round; opacity: 0.45; }
+.lane--lit .lane__bed { stroke: var(--accent-soft); }
+.lane--lit .lane__dash { opacity: 0.9; animation: march 1.1s linear infinite; }
+@keyframes march { to { stroke-dashoffset: -22; } }
+
+.iso { transition: opacity var(--t-ui); }
+.iso--violet { --c-top: var(--violet-t); --c-left: var(--violet-l); --c-right: var(--violet-r); }
+.iso--butter { --c-top: var(--butter-t); --c-left: var(--butter-l); --c-right: var(--butter-r); }
+.iso--sky { --c-top: var(--sky-t); --c-left: var(--sky-l); --c-right: var(--sky-r); }
+.iso--peach { --c-top: var(--peach-t); --c-left: var(--peach-l); --c-right: var(--peach-r); }
+.iso--mint { --c-top: var(--mint-t); --c-left: var(--mint-l); --c-right: var(--mint-r); }
+.iso[data-status='fail'] { --c-top: var(--red-t); --c-left: var(--red-l); --c-right: var(--red-r); }
+.iso[data-status='skipped'] { opacity: 0.45; }
+.iso__face { stroke: var(--iso-stroke); stroke-width: 2.2; stroke-linejoin: round; transition: fill var(--t-teach) var(--ease); }
+.iso__top { fill: var(--c-top); } .iso__left { fill: var(--c-left); } .iso__right { fill: var(--c-right); }
+.iso__pulse { fill: #fff; stroke: none; opacity: 0; animation: glow 1.3s ease-in-out infinite; pointer-events: none; }
+@keyframes glow { 50% { opacity: 0.6; } }
+.iso__icon { color: var(--iso-stroke); }
+.iso[data-status='fail'] .iso__icon { color: #fff; }
+.iso__chip rect { fill: var(--paper-2); stroke: var(--ink); stroke-width: 1.5; }
+.iso__chip text { fill: var(--ink-2); font: 600 13px var(--mono); }
+.cube__t { fill: var(--butter-t); } .cube__l { fill: var(--butter-l); } .cube__r { fill: var(--butter-r); }
+.cube__t, .cube__l, .cube__r { stroke: var(--iso-stroke); stroke-width: 1.6; stroke-linejoin: round; }
+.iso__label rect { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+.iso__label text { fill: var(--ink); font: 700 14px var(--font); }
+
+.badge circle:first-child { stroke: var(--ink); stroke-width: 2; }
+.badge--ok circle:first-child { fill: var(--ok); }
+.badge--fail circle:first-child { fill: var(--bad); }
+.badge--skipped circle:first-child { fill: var(--paper); }
+.badge--running circle:first-child { fill: var(--paper); }
+.badge path { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.badge--skipped path { stroke: var(--ink); }
+.badge .dot { fill: var(--ink); animation: blink 1s infinite; }
+.badge .d2 { animation-delay: 0.15s; } .badge .d3 { animation-delay: 0.3s; }
+@keyframes blink { 50% { opacity: 0.2; } }
+
+.packet { transition: transform var(--t-teach) var(--ease); }
+.packet__string { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 3 4; }
+.packet__dot { fill: var(--accent); stroke: var(--ink); stroke-width: 2.2; }
+.packet__mark { stroke: #fff; stroke-width: 2.4; stroke-linecap: round; }
+.packet__chip { fill: var(--ink); }
+.packet__text { fill: var(--paper); font: 700 13px var(--mono); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lane--lit .lane__dash, .iso__pulse, .badge .dot { animation: none; }
+}
+
+/* On phones let the scene use the card's padding so its labels stay readable. */
+@media (max-width: 420px) {
+  .iso-scene { width: calc(100% + 1.2rem); max-width: none; margin-inline: -0.6rem; }
+}
+@media (min-width: 640px) and (orientation: landscape) and (max-height: 520px) {
+  .iso-scene { max-height: none; }
+}
+
+/* sequence scene */
+.lifeline { stroke: var(--line); stroke-width: 3; stroke-dasharray: 3 7; stroke-linecap: round; }
+.msg line, .msg path { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.msg { opacity: 0.8; }
+.msg--new { opacity: 1; animation: msg-in 380ms var(--ease) both; }
+.msg--warn line, .msg--warn path { stroke: var(--bad); }
+.msg--lost line { stroke: var(--bad); stroke-dasharray: 2 7; }
+.msg--lost .msg__x { stroke: var(--bad); stroke-width: 3.2; }
+.msg__chip rect { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+.msg--warn .msg__chip rect, .msg--lost .msg__chip rect { stroke: var(--bad); }
+.msg__chip text { fill: var(--ink); font: 700 13px var(--mono); }
+@keyframes msg-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .msg--new { animation: none; } }
+
+/* stack scene */
+.stack__leader { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 2 5; opacity: 0.6; }
+.iso[data-status='skipped'] .iso__face { stroke-dasharray: 5 4; }
