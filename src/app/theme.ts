@@ -3,10 +3,6 @@ import { useCallback, useEffect, useState } from 'react'
 export type Theme = 'light' | 'dark'
 const KEY = 'ila:theme'
 
-function systemTheme(): Theme {
-  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-}
-
 function saved(): Theme | null {
   try {
     const v = window.localStorage.getItem(KEY)
@@ -23,14 +19,12 @@ function syncThemeColor(theme: Theme) {
 }
 
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(() => saved() ?? systemTheme())
+  const [theme, setTheme] = useState<Theme>(() => saved() ?? 'light')
 
   useEffect(() => {
-    // Only pin the theme once the learner chooses one; until then follow the system.
-    if (saved()) {
-      document.documentElement.dataset.theme = theme
-      syncThemeColor(theme)
-    }
+    // Light is the default; a theme the learner picked by hand is remembered.
+    document.documentElement.dataset.theme = theme
+    syncThemeColor(theme)
   }, [theme])
 
   const toggle = useCallback(() => {
