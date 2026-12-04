@@ -6,7 +6,7 @@ one topic, short visual lessons, original content). Only app-specific notes live
 - Topic: system design. Live at https://system-design.visualizedalgorithms.org. Route topic id: `system-design`.
 - Accent color: orange (`--accent` in `src/styles/tokens.css`, light + dark values).
 - Languages: English (source) and Arabic (RTL). The Arabic should be reviewed by a native speaker.
-- 12 lessons in 4 chapters (see `src/lessons/index.ts`):
+- 16 lessons in 5 chapters (see `src/lessons/index.ts`):
   1. Handling more traffic: latency vs load (capacity slider), scale up or out (select), load balancing (strategy select).
   2. Caching: cache-aside (hit toggle), expiry and stale data (TTL slider), cache stampede (lock toggle).
   3. Data at scale: replication (async/sync), sharding (range/hash), consistent hashing (modulo/ring).

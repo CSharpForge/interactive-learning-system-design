@@ -41,8 +41,26 @@
     "why": {
       "short": "Why",
       "title": "Why plans leave headroom",
-      "body": "Response time does not rise in a straight line. Aim to stay below about {{safe}} requests per second (70% of capacity), and add capacity before the knee, not after.",
+      "body": "Response time does not rise in a straight line. A common rule of thumb is to stay below about {{safe}} requests per second (70% of capacity), and to add capacity before the knee, not after.",
       "changed": "Safe load: {{safe}} req/s"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Why the curve bends",
+      "body": "When requests arrive at random, they sometimes land together and have to queue. Queueing theory shows waiting time growing sharply as utilisation approaches 100%, which is why systems feel fine and then suddenly do not."
+    },
+    "b": {
+      "title": "Headroom is a rule of thumb",
+      "body": "The 70% figure in this lesson is a common planning rule of thumb, not a law. The right level depends on how bursty traffic is and how fast you can add capacity."
+    }
+  },
+  "quiz": {
+    "q": "A server is 95% busy and its response time is slow. What best explains it?",
+    "a": "Requests have to wait in a queue behind others",
+    "b": "The network cable is slow",
+    "c": "95% busy always means 95% slower",
+    "answer": "a",
+    "why": "Near full capacity, random bursts queue up, so waiting time grows much faster than load. The curve is steep, not straight."
   }
 }

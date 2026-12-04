@@ -27,7 +27,7 @@
     "rehashMod": {
       "short": "Modulo",
       "title": "Modulo: most keys move",
-      "body": "Dividing by 4 instead of 3 changes the answer for almost every key: {{moved}} of 12 must be copied to a different shard.",
+      "body": "Dividing by 4 instead of 3 changes the answer for most keys: {{moved}} of 12 must be copied to a different shard.",
       "changed": "Moved: {{moved}} of 12"
     },
     "rehashRing": {
@@ -48,5 +48,23 @@
       "body": "Only {{pct}}% of the data moves, roughly one over the number of shards. That is why stores such as Cassandra and Dynamo use rings.",
       "changed": "{{pct}}% of data moved"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Virtual nodes smooth it out",
+      "body": "With only a few points on the ring, shards can end up with very unequal slices. Systems such as Dynamo and Cassandra give each machine many virtual positions so load evens out, and adding a machine takes small pieces from many neighbours."
+    },
+    "b": {
+      "title": "About 1 in N keys move",
+      "body": "When a shard joins a ring of N-1, roughly 1/N of the keys move to it. A modulo rule instead reshuffles most keys, which is the cost this lesson shows."
+    }
+  },
+  "quiz": {
+    "q": "A fifth shard joins a ring of four. Roughly what share of keys must move?",
+    "a": "About one fifth",
+    "b": "Almost all of them",
+    "c": "None",
+    "answer": "a",
+    "why": "Consistent hashing moves about 1/N of keys when the Nth node joins. A modulo rule would move most of them."
   }
 }

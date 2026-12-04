@@ -62,5 +62,23 @@
       "body": "One broken dependency took down a healthy service. This is a cascading failure, and breakers, timeouts and fallbacks exist to stop it.",
       "changed": "2 services down"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Three states",
+      "body": "Martin Fowler describes a breaker that is closed (calls pass), open (calls fail immediately) and half-open (a test call decides whether to close again). Tuning the failure threshold and the wait before the test matters."
+    },
+    "b": {
+      "title": "Pair it with timeouts and fallbacks",
+      "body": "A breaker does not replace timeouts. Short timeouts stop single calls hanging, the breaker stops repeated failures, and a fallback such as cached data or a friendly message keeps the experience usable."
+    }
+  },
+  "quiz": {
+    "q": "A breaker is open. What happens to a new request that needs the broken service?",
+    "a": "It fails immediately without calling the service",
+    "b": "It waits 30 seconds",
+    "c": "It is sent to the service anyway",
+    "answer": "a",
+    "why": "Failing fast protects your own threads and gives the struggling service room to recover. A later test call decides when to close."
   }
 }

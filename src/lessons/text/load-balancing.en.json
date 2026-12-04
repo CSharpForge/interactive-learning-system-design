@@ -39,7 +39,7 @@
     "resultLeast": {
       "short": "Result",
       "title": "Least connections follows the load",
-      "body": "It always picks the server with the least work, so the big jobs landed on different servers. The busiest holds only {{max}} units.",
+      "body": "It sends each request to the server with the least going on, so the big jobs landed on different servers. The busiest holds only {{max}} units.",
       "changed": "Busiest: {{max}} units"
     },
     "whyRound": {
@@ -54,5 +54,23 @@
       "body": "The balancer must track how busy each server is. That small cost pays off whenever requests differ in size or servers differ in speed.",
       "changed": "Busiest {{max}}, quietest {{min}}"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Least connections counts connections, not size",
+      "body": "NGINX describes least-connected as sending the next request to the server with the fewest active connections. It tracks how many requests are open, not how big each one is, so very uneven jobs can still skew it."
+    },
+    "b": {
+      "title": "There are more strategies",
+      "body": "Weighted variants favour bigger servers, IP hashing keeps a client on the same server, and some balancers prefer the fastest responder. Pick by what varies in your traffic."
+    }
+  },
+  "quiz": {
+    "q": "When does round robin work well?",
+    "a": "When every request costs about the same",
+    "b": "When requests vary wildly in size",
+    "c": "Only with a single server",
+    "answer": "a",
+    "why": "Round robin ignores load, so it is fair only if jobs and servers are similar. With mixed jobs, least connections or a weighted rule is safer."
   }
 }

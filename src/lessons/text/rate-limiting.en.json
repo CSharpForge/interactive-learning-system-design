@@ -1,0 +1,75 @@
+{
+  "title": "Rate limiting",
+  "body": "One noisy client can use up a server that everyone shares. A rate limiter says no early, so everyone else stays served.",
+  "notice": "Set the limit above what the server can take and nothing is protected: the limit has to fit the capacity behind it.",
+  "controls": {
+    "limiter": {
+      "label": "Use a rate limiter"
+    },
+    "limit": {
+      "label": "Allowed per second for this client"
+    }
+  },
+  "steps": {
+    "normal": {
+      "short": "Calm",
+      "title": "Normal traffic",
+      "body": "Other users send {{others}} requests per second. The server can handle {{cap}}, so it is calm.",
+      "changed": "{{others}} requests per second"
+    },
+    "burst": {
+      "short": "Burst",
+      "title": "One client goes wild",
+      "body": "A buggy script or an attacker starts sending {{sent}} requests per second from a single client, on top of everyone else's.",
+      "changed": "Incoming: {{sent}} + {{others}} req/s"
+    },
+    "overload": {
+      "short": "Overload",
+      "title": "The server is overwhelmed",
+      "body": "The server now gets far more than its {{cap}} requests per second. It runs at {{util}}% and about {{errors}}% of all requests fail, including those from normal users.",
+      "changed": "Failing: {{errors}}%"
+    },
+    "harm": {
+      "short": "Lesson",
+      "title": "One client hurts everyone",
+      "body": "Nothing told the noisy client to slow down, so a single misbehaving caller took the service away from everybody else. A rate limiter prevents that.",
+      "changed": "Normal users affected"
+    },
+    "bucket": {
+      "short": "Bucket",
+      "title": "A token bucket counts",
+      "body": "The limiter gives this client a bucket that refills {{limit}} tokens per second. Each request takes one token and an empty bucket means refusal. A full bucket also allows short bursts.",
+      "changed": "Limit: {{limit}} req/s"
+    },
+    "reject": {
+      "short": "Reject",
+      "title": "Extra requests get 429",
+      "body": "Only {{allowed}} of the {{sent}} requests get through each second. The other {{rejected}} receive 429 Too Many Requests, often with a Retry-After header saying when to try again.",
+      "changed": "Rejected: {{rejected}} req/s"
+    },
+    "protected": {
+      "short": "Server",
+      "title": "What the server sees",
+      "body": "Together with other users the server receives {{allowed}} + {{others}} requests per second: {{util}}% of its {{cap}} req/s capacity. A limit only helps when this stays at or below 100%.",
+      "changed": "Server load: {{util}}%"
+    }
+  },
+  "deeper": {
+    "a": {
+      "title": "Token bucket and friends",
+      "body": "A token bucket allows bursts up to its size while enforcing an average rate. Other methods count requests in fixed or sliding windows. Microsoft's rate limiting pattern guide lists these approaches and their trade-offs."
+    },
+    "b": {
+      "title": "Tell clients what to do",
+      "body": "RFC 6585 defines the 429 Too Many Requests status. Pair it with Retry-After, and make clients back off with random delays rather than retry instantly, or their retries become a storm."
+    }
+  },
+  "quiz": {
+    "q": "A client exceeds its limit. Which response fits best?",
+    "a": "500 Internal Server Error",
+    "b": "429 Too Many Requests, with Retry-After",
+    "c": "200 OK with an empty body",
+    "answer": "b",
+    "why": "429 tells the client the problem is its own rate, and Retry-After says when to come back. A 500 would wrongly suggest the server is broken."
+  }
+}

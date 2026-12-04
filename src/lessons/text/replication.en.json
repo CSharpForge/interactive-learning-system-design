@@ -66,5 +66,23 @@
       "body": "Async suits things like view counts. Synchronous replication suits payments and anything you cannot afford to lose, at the price of slower writes.",
       "changed": "Speed or safety"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "A middle road exists",
+      "body": "Many databases offer options between the two extremes, such as waiting for one replica instead of all. PostgreSQL documents that asynchronous shipping leaves a window for data loss on a primary failure, and synchronous commit closes it at a cost in latency."
+    },
+    "b": {
+      "title": "Replicas help reads too",
+      "body": "Read-only replicas can serve queries and spread read load. But an async replica can lag, so a read right after a write may not see it yet."
+    }
+  },
+  "quiz": {
+    "q": "With asynchronous replication, the primary crashes right after confirming a write. What can happen?",
+    "a": "Nothing, replicas are always identical",
+    "b": "The confirmed write may be missing on the replicas",
+    "c": "All replicas crash too",
+    "answer": "b",
+    "why": "The primary answered before the copies arrived. If it dies first, the replica that takes over may not have the latest write."
   }
 }

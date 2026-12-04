@@ -65,5 +65,23 @@
       "body": "It passes 100% of capacity before anything else. A cache or a replica takes load off the database.",
       "changed": "Bottleneck: database"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Cascading failures",
+      "body": "Google's SRE book explains how overload in one part pushes work onto others, which then overload too. Load shedding, sensible timeouts and capacity planning are the main defences."
+    },
+    "b": {
+      "title": "Measure before you fix",
+      "body": "The slowest part is not always the one you expect. Look at utilisation, queue depth and latency for each tier, and change one thing at a time so you can see what helped."
+    }
+  },
+  "quiz": {
+    "q": "Servers are at 50% load but the database is at 120%. Where should you act first?",
+    "a": "On the database side, for example with a cache or replica",
+    "b": "Add more app servers",
+    "c": "Nowhere, the average is fine",
+    "answer": "a",
+    "why": "The first part past 100% sets the limit. More app servers would only send even more load to the database."
   }
 }

@@ -1,0 +1,54 @@
+{
+  "title": "Health checks and failover",
+  "body": "A load balancer keeps sending traffic to a dead server until it notices. Change how often it checks and count the lost requests.",
+  "notice": "Checking more often shortens the time the balancer is blind, so fewer requests are lost.",
+  "controls": {
+    "interval": {
+      "label": "Seconds between checks"
+    }
+  },
+  "steps": {
+    "healthy": {
+      "short": "Healthy",
+      "title": "Four healthy servers",
+      "body": "The balancer shares traffic equally, a quarter to each, and probes every server every {{interval}} seconds.",
+      "changed": "Failing: 0%"
+    },
+    "crash": {
+      "short": "Crash",
+      "title": "Server 3 dies",
+      "body": "Server 3 stops responding, but the balancer does not know yet. It keeps sending it a quarter of the traffic, and that traffic now fails.",
+      "changed": "Failing: 25%"
+    },
+    "check": {
+      "short": "Check {{n}}",
+      "title": "Health check {{n}} of {{checks}} fails",
+      "body": "The balancer probes server 3 and gets no answer. It marks a server unhealthy only after {{checks}} failed checks in a row, so one dropped probe does not cause a false alarm.",
+      "changed": "Failed checks: {{n}} of {{checks}}"
+    },
+    "result": {
+      "short": "Rerouted",
+      "title": "Traffic is rerouted",
+      "body": "After about {{detect}} seconds the balancer takes server 3 out of rotation and shares its traffic among the other three. About {{lost}} requests failed in the meantime.",
+      "changed": "Requests lost: {{lost}}"
+    }
+  },
+  "deeper": {
+    "a": {
+      "title": "Two knobs set the blind spot",
+      "body": "The check interval and the failure threshold decide how long a dead server stays in rotation. AWS target groups, for example, take a target out of service after UnhealthyThresholdCount consecutive failed checks and bring it back after HealthyThresholdCount successes."
+    },
+    "b": {
+      "title": "Check the right thing",
+      "body": "A check that only confirms a port is open can pass while the app is broken. Kubernetes separates readiness (can it take traffic?) from liveness (should it be restarted?) for this reason."
+    }
+  },
+  "quiz": {
+    "q": "Why does a balancer wait for several failed checks before removing a server?",
+    "a": "To avoid false alarms caused by a single dropped probe",
+    "b": "Because removing servers is slow",
+    "c": "Servers need time to warm up",
+    "answer": "a",
+    "why": "Networks drop the odd probe. Requiring consecutive failures stops a healthy server being pulled by mistake, at the cost of a slightly longer blind spot."
+  }
+}

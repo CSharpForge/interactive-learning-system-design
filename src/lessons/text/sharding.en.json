@@ -54,5 +54,23 @@
       "body": "Ranges make 'all users from A to C' easy to query. Hashing balances load but scatters neighbours, so range queries must ask every shard.",
       "changed": "Balance vs range queries"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Choose the shard key carefully",
+      "body": "The key decides which shard holds a record, and it is hard to change later. A good key spreads load evenly and keeps queries that belong together on one shard. Microsoft's sharding pattern covers range, hash and lookup strategies."
+    },
+    "b": {
+      "title": "Cross-shard work is costly",
+      "body": "Joins and transactions that span shards are slow or limited. Many teams delay sharding until one database truly cannot cope, because it adds permanent complexity."
+    }
+  },
+  "quiz": {
+    "q": "Why can hashing the user id be better than splitting names A to Z?",
+    "a": "It spreads users more evenly across shards",
+    "b": "It makes range queries faster",
+    "c": "It needs fewer shards",
+    "answer": "a",
+    "why": "Names cluster unevenly, creating hot shards. A hash scatters ids almost evenly, at the cost of making range queries touch every shard."
   }
 }

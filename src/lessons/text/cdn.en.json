@@ -1,0 +1,78 @@
+{
+  "title": "Content delivery networks",
+  "body": "A CDN keeps copies of your content on servers near your users. See what a nearby copy saves.",
+  "notice": "A hit never leaves the edge. Only the first visitor in a region pays the long trip to the origin.",
+  "controls": {
+    "cached": {
+      "label": "The edge already has a copy"
+    }
+  },
+  "steps": {
+    "ask": {
+      "short": "Request",
+      "title": "A user asks for an image",
+      "body": "A user far from your origin server asks for a picture.",
+      "changed": "Request: image"
+    },
+    "edge": {
+      "short": "Edge",
+      "title": "The nearest edge answers first",
+      "body": "The request goes to a CDN edge about {{edge}} ms away, not to your origin about {{origin}} ms away. The edge checks whether it already holds a fresh copy.",
+      "changed": "Edge: checking"
+    },
+    "hit": {
+      "short": "Hit",
+      "title": "Hit: served from the edge",
+      "body": "The edge has a copy, so it replies at once. The whole trip took {{edge}} ms and your origin never heard about it.",
+      "changed": "Time: {{edge}} ms"
+    },
+    "many": {
+      "short": "Scale",
+      "title": "Everyone nearby benefits",
+      "body": "The next thousands of visitors in this region get the same copy and your origin does not even notice them. The edge keeps the copy for as long as the Cache-Control headers allow.",
+      "changed": "Origin requests: 0"
+    },
+    "miss": {
+      "short": "Miss",
+      "title": "Miss: nothing stored yet",
+      "body": "This edge has no copy of the image, so it has to fetch one.",
+      "changed": "Edge: empty"
+    },
+    "fetch": {
+      "short": "Origin",
+      "title": "The edge asks the origin",
+      "body": "The edge makes one request to the origin, about {{origin}} ms away.",
+      "changed": "Origin requests: 1"
+    },
+    "store": {
+      "short": "Store",
+      "title": "The edge keeps a copy",
+      "body": "The edge stores the image, as long as the response headers allow caching, and passes it on.",
+      "changed": "Edge: copy stored"
+    },
+    "answer": {
+      "short": "Done",
+      "title": "The first visitor paid the long trip",
+      "body": "The user got the image after about {{total}} ms. Later visitors nearby will get a hit and wait only about {{edge}} ms.",
+      "changed": "Time: {{total}} ms"
+    }
+  },
+  "deeper": {
+    "a": {
+      "title": "Freshness comes from headers",
+      "body": "An edge keeps a copy according to HTTP caching headers such as Cache-Control: max-age (RFC 9111). Content that changes often needs a short lifetime or an explicit purge."
+    },
+    "b": {
+      "title": "More than images",
+      "body": "CDNs also cache scripts, styles and video segments, and they absorb traffic spikes so the origin never sees them. Caching responses that differ per user needs care."
+    }
+  },
+  "quiz": {
+    "q": "What does a CDN \"hit\" mean?",
+    "a": "The edge answered from its stored copy",
+    "b": "The origin server crashed",
+    "c": "The user was blocked",
+    "answer": "a",
+    "why": "A hit means the edge already had a valid copy, so the request never travelled to the origin."
+  }
+}

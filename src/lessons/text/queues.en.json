@@ -65,5 +65,23 @@
       "body": "Capacity must cover the worst moment, or you lose requests. A queue lets you size for the average instead.",
       "changed": "Work lost"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Queues need limits",
+      "body": "An unbounded queue turns an overload into very long waits. Set a maximum length or age and shed work, and watch queue depth, because a backlog that keeps growing means the workers cannot keep up."
+    },
+    "b": {
+      "title": "Work must be safe to repeat",
+      "body": "Queues usually deliver at least once, so a job can run twice after a failure. Workers should be idempotent: running a job again must not cause a second effect."
+    }
+  },
+  "quiz": {
+    "q": "Why should queue workers be safe to run twice for the same job?",
+    "a": "Queues often deliver a message at least once, so duplicates can happen",
+    "b": "Workers always crash twice",
+    "c": "Queues never retry",
+    "answer": "a",
+    "why": "After a crash or timeout a message may be delivered again. If repeating the job is harmless, retries are safe."
   }
 }

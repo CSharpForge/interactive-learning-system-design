@@ -27,7 +27,7 @@
     "resize": {
       "short": "Scale up",
       "title": "Scale up: buy a bigger server",
-      "body": "Replace it with one machine three times as powerful. It copes, but big machines cost far more than three small ones: about 4 times as much.",
+      "body": "Replace it with one machine three times as powerful. It copes, but big machines usually cost more than three small ones (about 4 times as much in this example).",
       "changed": "Cost: 4×"
     },
     "crashBig": {
@@ -60,5 +60,23 @@
       "body": "A fourth server restores the full 900 requests per second even with one broken. Scaling out buys capacity and resilience together.",
       "changed": "Cost: 4×"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Scale out needs stateless servers",
+      "body": "Adding servers behind a balancer works best when any server can handle any request. State such as sessions or uploaded files is then kept in a shared store, not in one server's memory."
+    },
+    "b": {
+      "title": "Autoscaling follows load",
+      "body": "Cloud platforms can add and remove servers automatically from metrics such as CPU or request rate. The Azure guidance on autoscaling stresses setting sensible limits and cool-down periods so the system does not flap."
+    }
+  },
+  "quiz": {
+    "q": "Why is one big server riskier than three small ones?",
+    "a": "Big servers are slower",
+    "b": "It is a single point of failure: if it dies, everything stops",
+    "c": "Small servers never fail",
+    "answer": "b",
+    "why": "With three servers behind a balancer, losing one removes a share of capacity. With one big server, a failure is a total outage."
   }
 }

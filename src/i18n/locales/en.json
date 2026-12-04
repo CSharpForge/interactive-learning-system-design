@@ -20,7 +20,7 @@
   "home": {
     "eyebrow": "Interactive course",
     "title": "How big systems really work",
-    "sub": "Twelve short, visual lessons. Watch traffic hit servers, caches and databases on an isometric map, change a setting, and see what breaks.",
+    "sub": "Sixteen short, visual lessons. Watch traffic hit servers, caches and databases on an isometric map, change a setting, and see what breaks.",
     "start": "Start with lesson 1",
     "continue": "Continue: {{title}}",
     "progress": "{{done}} of {{total}} lessons completed",
@@ -97,7 +97,13 @@
     "backlog": "Backlog",
     "latencyShort": "Latency",
     "appUtil": "App load",
-    "dbUtil": "DB load"
+    "dbUtil": "DB load",
+    "rejected": "Rejected (429)",
+    "attempts": "Attempts",
+    "charges": "Times charged",
+    "originReqs": "Origin requests",
+    "detect": "Time to notice",
+    "lostReqs": "Requests lost"
   },
   "units": {
     "none": "—",
@@ -150,7 +156,10 @@
     "worker2": "Worker 2",
     "worker3": "Worker 3",
     "svc": "Your service",
-    "dep": "Payments"
+    "dep": "Payments",
+    "limiter": "Rate limiter",
+    "cdn": "CDN edge",
+    "origin": "Origin server"
   },
   "chips": {
     "point": "{{u}}% · {{ms}} ms",
@@ -185,7 +194,17 @@
     "stuck": "stuck",
     "util": "{{n}}%",
     "hits": "{{n}}% hits",
-    "users": "{{n}} users"
+    "users": "{{n}} users",
+    "limit": "limit {{n}}/s",
+    "waitingReply": "waiting…",
+    "charged": "charged {{n}}×",
+    "timedOut": "timed out",
+    "retrying": "retrying",
+    "gotReply": "got a reply",
+    "checking": "checking…",
+    "asked": "asked",
+    "copyKept": "copy kept",
+    "checkFailed": "check {{n}}/{{of}} failed"
   },
   "chapters": {
     "scaling": {
@@ -203,6 +222,21 @@
     "reliability": {
       "title": "Staying up",
       "blurb": "Absorb spikes with queues, stop failures from spreading, and find the weakest part of a system."
+    },
+    "more": {
+      "title": "Going further",
+      "blurb": "Protect a service from one noisy client, retry payments safely, serve content from the edge and fail over when a server dies."
     }
+  },
+  "deeper": {
+    "heading": "Go deeper",
+    "sources": "Checked against",
+    "newTab": "opens in a new tab"
+  },
+  "quiz": {
+    "heading": "Check yourself",
+    "correct": "Correct!",
+    "wrong": "Not quite.",
+    "again": "Try again"
   }
 }

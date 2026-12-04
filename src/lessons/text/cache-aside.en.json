@@ -62,5 +62,23 @@
       "body": "Only the first request pays {{total}} ms. Everyone after gets the cached copy in about 2 ms, until it expires.",
       "changed": "Next read: 2 ms"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "The app owns the cache logic",
+      "body": "In cache-aside the application checks the cache, loads from the database on a miss and writes the result back. Microsoft's pattern guide notes that many caches do not do this for you, and that you must handle stale data."
+    },
+    "b": {
+      "title": "Write to the database, then invalidate",
+      "body": "When data changes, update the database first and then remove or update the cached copy. Otherwise readers keep getting the old value until it expires."
+    }
+  },
+  "quiz": {
+    "q": "On a cache miss in cache-aside, what does the application do?",
+    "a": "Fails the request",
+    "b": "Reads from the database and stores the result in the cache",
+    "c": "Waits for the cache to fill itself",
+    "answer": "b",
+    "why": "The app loads the data itself and populates the cache, so the next request can be answered from memory."
   }
 }

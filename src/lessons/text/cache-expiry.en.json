@@ -50,5 +50,23 @@
       "body": "A long TTL protects the database but shows old data. A short TTL stays fresh but costs reads. Pick it by how stale each piece of data may be.",
       "changed": "{{reads}} DB reads per hour"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "TTLs are built in",
+      "body": "Caches such as Redis let you set a time to live on a key, after which it is removed automatically. HTTP has its own version: the max-age directive of Cache-Control."
+    },
+    "b": {
+      "title": "Match the TTL to the data",
+      "body": "A price that changes hourly can tolerate a short TTL, an avatar picture a long one. Deciding how stale each kind of data may be is a product decision as much as a technical one."
+    }
+  },
+  "quiz": {
+    "q": "You raise the cache TTL from 10 seconds to 10 minutes. What happens?",
+    "a": "Fewer database reads, but users may see older data",
+    "b": "More database reads and fresher data",
+    "c": "Nothing changes",
+    "answer": "a",
+    "why": "A longer lifetime keeps entries longer, saving reads and widening the window in which data can be stale."
   }
 }

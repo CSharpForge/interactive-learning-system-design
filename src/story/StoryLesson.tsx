@@ -5,6 +5,7 @@ import { Scene } from '../scenes/Scene'
 import type { NumberedLesson } from '../lessons'
 import { Celebrate } from './Celebrate'
 import { Controls } from './Controls'
+import { DeepDive } from './DeepDive'
 import { metricText, resolveParams } from './text'
 import type { Params, ParamValue, Tag } from './types'
 
@@ -179,6 +180,8 @@ export function StoryLesson({ lesson, total, chapterNumber, next, complete }: Pr
             <p className="eyebrow">{t('lesson.notice')}</p>
             <p>{t(`lessons.${lesson.id}.notice`)}</p>
           </aside>
+
+          <DeepDive lessonId={lesson.id} />
         </div>
       </div>
 

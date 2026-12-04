@@ -1,6 +1,6 @@
 # System design, interactive
 
-Twelve short, visual lessons on how big systems scale and stay up, in English and Arabic.
+Sixteen short, visual lessons on how big systems scale and stay up, in English and Arabic.
 Watch traffic hit servers, caches and databases on an isometric map, change a setting
 (capacity, cache lifetime, replication mode, shard rule, queue size...) and see what breaks.
 

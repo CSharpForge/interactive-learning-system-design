@@ -50,5 +50,23 @@
       "body": "Popular keys are where stampedes start. Locks, slightly staggered expiry times and refreshing early all stop a crowd from arriving together.",
       "changed": "Popular keys need care"
     }
+  },
+  "deeper": {
+    "a": {
+      "title": "Three common defences",
+      "body": "Let one request rebuild while others wait (a lock or lease), add a little random jitter to expiry times so entries do not all expire together, and refresh popular entries shortly before they expire."
+    },
+    "b": {
+      "title": "A known problem at scale",
+      "body": "The Facebook paper Scaling Memcache describes leases to stop a stampede of reads on a missing key, along with stale sets, in production at very large scale."
+    }
+  },
+  "quiz": {
+    "q": "Which change helps stop many entries from expiring at the same instant?",
+    "a": "Adding random jitter to their lifetimes",
+    "b": "Making every TTL exactly the same",
+    "c": "Turning the cache off",
+    "answer": "a",
+    "why": "If every entry expires at the same moment, they all miss at once. A little randomness spreads the rebuilds out."
   }
 }

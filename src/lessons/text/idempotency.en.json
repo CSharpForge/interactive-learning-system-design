@@ -1,0 +1,66 @@
+{
+  "title": "Retries without double charging",
+  "body": "Networks lose replies. If a client retries a payment, will the customer pay twice? Compare a plain retry with an idempotency key.",
+  "notice": "The charge happened once but the client could not know. A key lets the server recognise the retry and repeat its answer instead of repeating the work.",
+  "controls": {
+    "key": {
+      "label": "Send an idempotency key"
+    }
+  },
+  "steps": {
+    "charge": {
+      "short": "Request",
+      "title": "Charge the card",
+      "body": "Your app asks the payment service to charge $20. The request can carry a unique idempotency key (k7) chosen by the app.",
+      "changed": "Attempts: 1"
+    },
+    "charged": {
+      "short": "Charged",
+      "title": "The payment goes through",
+      "body": "The payment service charges the card and records the payment.",
+      "changed": "Times charged: 1"
+    },
+    "lost": {
+      "short": "Lost",
+      "title": "The reply is lost",
+      "body": "The answer never reaches the app: the network dropped it. The app cannot tell whether the charge happened, only that no reply came before its timeout.",
+      "changed": "App: no answer"
+    },
+    "retry": {
+      "short": "Retry",
+      "title": "The app tries again",
+      "body": "Unsure, the app sends the same request again. Retrying looks safe, but the outcome depends on how the service treats repeats.",
+      "changed": "Attempts: 2"
+    },
+    "resultKey": {
+      "short": "Safe",
+      "title": "Same key, same answer",
+      "body": "The service sees key k7 again. It does not charge a second time: it returns the saved response from the first attempt. The customer paid once.",
+      "changed": "Times charged: 1"
+    },
+    "resultNoKey": {
+      "short": "Double",
+      "title": "Charged twice",
+      "body": "Nothing links the retry to the first request, so the service treats it as a new payment and charges $20 again. The customer paid $40.",
+      "changed": "Times charged: 2"
+    }
+  },
+  "deeper": {
+    "a": {
+      "title": "Stripe's version",
+      "body": "Stripe saves the status code and body of the first request made with a given idempotency key, and returns the same response when it is retried, even for errors. Keys can be up to 255 characters and may be removed after at least 24 hours."
+    },
+    "b": {
+      "title": "Which HTTP methods are naturally safe",
+      "body": "RFC 9110 defines GET, PUT and DELETE as idempotent, but not POST. That is why creating a payment with POST needs an explicit key."
+    }
+  },
+  "quiz": {
+    "q": "The service receives a request with a key it has already processed. What should it do?",
+    "a": "Process it again and charge twice",
+    "b": "Return the saved response without repeating the work",
+    "c": "Delete the key and reject the request",
+    "answer": "b",
+    "why": "The key proves it is a retry. Returning the stored response gives the client its answer without a second effect."
+  }
+}

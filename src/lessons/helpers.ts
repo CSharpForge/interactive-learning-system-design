@@ -12,6 +12,8 @@ const STYLE: Record<string, { icon: string; hue: Hue }> = {
   db: { icon: 'cache', hue: 'butter' },
   svc: { icon: 'server', hue: 'sky' },
   dep: { icon: 'card', hue: 'mint' },
+  cdn: { icon: 'cloud', hue: 'mint' },
+  origin: { icon: 'server', hue: 'peach' },
 }
 
 /** A route scene: node ids in order, a status per node, where the marker is, and what it carries. */
