@@ -76,7 +76,7 @@ export function App() {
           </select>
         </label>
         <button className="btn btn--icon" onClick={toggle} aria-label={theme === 'dark' ? t('theme.toLight') : t('theme.toDark')}>
-          <span aria-hidden="true">{theme === 'dark' ? '☀' : '☾'}</span>
+          <span aria-hidden="true" data-spin key={theme}>{theme === 'dark' ? '☀' : '☾'}</span>
         </button>
       </header>
 

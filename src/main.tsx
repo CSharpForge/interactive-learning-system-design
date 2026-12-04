@@ -4,6 +4,7 @@ import '@fontsource-variable/space-grotesk'
 import './i18n'
 import './styles/tokens.css'
 import './styles/global.css'
+import './styles/motion.css'
 import { App } from './app/App'
 
 createRoot(document.getElementById('root')!).render(

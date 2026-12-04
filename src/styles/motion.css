@@ -1,0 +1,98 @@
+/* ---------- motion layer: purposeful, short, and off when the learner asks for less motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes slide-in { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+  @keyframes pop { 0% { transform: scale(0.4); opacity: 0; } 60% { transform: scale(1.25); opacity: 1; } 100% { transform: scale(1); } }
+  @keyframes tick { 0% { transform: translateY(40%) scale(0.85); opacity: 0.2; } 60% { transform: scale(1.14); } 100% { transform: none; opacity: 1; } }
+  @keyframes ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--cta) 70%, transparent); } 100% { box-shadow: 0 0 0 11px transparent; } }
+  @keyframes shake { 0%, 100% { transform: none; } 20% { transform: translateX(-4px); } 40% { transform: translateX(4px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
+  @keyframes grow { from { width: 0; } }
+  @keyframes sheen { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+  @keyframes spin-in { from { transform: rotate(-120deg) scale(0.4); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes underline { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes confetti {
+    0% { transform: translate(0, 0) rotate(0); opacity: 1; }
+    100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity: 0; }
+  }
+
+  /* home: hero, then chapter cards and their lessons arrive one after another */
+  .hero { animation: rise-in 480ms var(--ease) backwards; }
+  .chapter-card { animation: rise-in 480ms var(--ease) backwards; }
+  .chapter-card:nth-child(1) { animation-delay: 80ms; }
+  .chapter-card:nth-child(2) { animation-delay: 160ms; }
+  .chapter-card:nth-child(3) { animation-delay: 240ms; }
+  .chapter-card:nth-child(n + 4) { animation-delay: 320ms; }
+  .chapter-card .lesson-list li { animation: slide-in 360ms var(--ease) backwards; }
+  .chapter-card .lesson-list li:nth-child(1) { animation-delay: 220ms; }
+  .chapter-card .lesson-list li:nth-child(2) { animation-delay: 270ms; }
+  .chapter-card .lesson-list li:nth-child(3) { animation-delay: 320ms; }
+  .chapter-card .lesson-list li:nth-child(n + 4) { animation-delay: 370ms; }
+  :root[dir='rtl'] .chapter-card .lesson-list li { animation-name: slide-in-rtl; }
+  @keyframes slide-in-rtl { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+
+  /* progress bars fill from empty and carry a slow sheen */
+  .bar-fill { animation: grow 900ms var(--ease) backwards; background-image: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%); background-size: 200% 100%; background-repeat: no-repeat; animation: grow 900ms var(--ease) both, sheen 3.2s 1s ease-in-out infinite; }
+
+  /* completed marks pop in */
+  .lesson-link__done { display: inline-block; animation: pop 420ms 200ms var(--ease) backwards; }
+
+  /* lesson page: header settles in, then the scene card, text column and notice */
+  .lesson-head { animation: rise-in 420ms var(--ease) backwards; }
+  .scene-card { animation: rise-in 480ms 80ms var(--ease) backwards; }
+  .col-text .stepper-card { animation: rise-in 480ms 140ms var(--ease) backwards; }
+  .notice { animation: rise-in 480ms 260ms var(--ease) backwards; }
+
+  /* a new step: title slides, body and the "what changed" line follow */
+  .step-title { animation: slide-in 360ms 40ms var(--ease) backwards; }
+  .step-body { animation: rise-in 380ms 110ms var(--ease) backwards; }
+  .changed { animation: rise-in 380ms 190ms var(--ease) backwards; }
+  .changed li::before { animation: pop 380ms 300ms var(--ease) backwards; }
+  :root[dir='rtl'] .step-title { animation-name: slide-in-rtl; }
+
+  /* metric tiles: the number ticks in when it changes; a failure shakes once, a pass glows once */
+  .metric__value { display: inline-block; animation: tick 380ms var(--ease) backwards; }
+  .metric[data-state='fail'] { animation: shake 420ms var(--ease) backwards; }
+  .metric[data-state='ok'] { animation: ring 700ms ease-out 1; }
+
+  /* stepper: the line between dots fills as you advance, the current dot pulses */
+  .stepper li + li::before { background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 0 / 0% 100%, var(--line); transition: background-size 420ms var(--ease); }
+  .stepper li.done + li::before, .stepper li.done + li.current::before { background: linear-gradient(var(--ink), var(--ink)) no-repeat 0 0 / 100% 100%, var(--line); }
+  :root[dir='rtl'] .stepper li + li::before { background-position: 100% 0, 0 0; }
+  .stepper li.current button::before { animation: ring 1.6s ease-out infinite; }
+  .stepper li.current.fail button::before { animation: none; }
+  .stepper button:active::before { transform: scale(0.9); }
+
+  /* buttons: lift on hover (pointer devices only), press on tap */
+  @media (hover: hover) {
+    .btn:not(:disabled):not([aria-disabled='true']):hover { transform: translate(-1px, -2px); box-shadow: 4px 5px 0 var(--shadow-ink); }
+    .btn--cta:not(:disabled):hover > span:last-child { transform: translateX(4px); }
+    :root[dir='rtl'] .btn--cta:not(:disabled):hover > span:last-child { transform: translateX(-4px); }
+    .chapter-card { transition: transform var(--t-ui) var(--ease), box-shadow var(--t-ui) var(--ease); }
+    .chapter-card:hover { transform: translate(-2px, -3px); box-shadow: 6px 7px 0 var(--shadow-ink); }
+    .lesson-link { transition: transform var(--t-ui) var(--ease), background var(--t-ui); }
+    .lesson-link:hover { transform: translateX(4px); background: var(--accent-soft); }
+    :root[dir='rtl'] .lesson-link:hover { transform: translateX(-4px); }
+  }
+  .btn { transition: transform 120ms var(--ease), box-shadow 120ms var(--ease), background var(--t-ui); }
+  .btn:not(:disabled):active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--shadow-ink); }
+  .btn--cta > span:last-child { display: inline-block; transition: transform var(--t-ui) var(--ease); }
+
+  /* theme button: the icon spins in when the theme flips */
+  .btn--icon [data-spin] { display: inline-block; animation: spin-in 420ms var(--ease) backwards; }
+
+  /* drawer: links cascade in when it opens */
+  .drawer[data-open='true'] .lesson-link { animation: slide-in 320ms var(--ease) backwards; }
+  .drawer[data-open='true'] .chapter:nth-of-type(1) .lesson-link { animation-delay: 120ms; }
+  .drawer[data-open='true'] .chapter:nth-of-type(2) .lesson-link { animation-delay: 190ms; }
+  .drawer[data-open='true'] .chapter:nth-of-type(n + 3) .lesson-link { animation-delay: 260ms; }
+  .drawer-backdrop { backdrop-filter: blur(0); transition: opacity var(--t-ui), backdrop-filter var(--t-ui); }
+  .drawer-backdrop[data-open='true'] { backdrop-filter: blur(2px); }
+
+  /* finishing a lesson: confetti from the sticky bar */
+  .confetti { position: fixed; inset-inline: 0; bottom: 3.5rem; height: 0; z-index: 25; pointer-events: none; }
+  .confetti i { position: absolute; left: 50%; width: 9px; height: 13px; border: 1.5px solid var(--ink); border-radius: 2px; background: var(--c); animation: confetti 1500ms var(--d) cubic-bezier(0.15, 0.7, 0.3, 1) backwards; }
+  .confetti i:nth-child(3n) { border-radius: 50%; width: 10px; height: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .confetti { display: none; }
+}

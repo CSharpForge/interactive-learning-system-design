@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { PauseIcon, PlayIcon, ResetIcon } from '../scenes/Icon'
 import { Scene } from '../scenes/Scene'
 import type { NumberedLesson } from '../lessons'
+import { Celebrate } from './Celebrate'
 import { Controls } from './Controls'
 import { metricText, resolveParams } from './text'
 import type { Params, ParamValue, Tag } from './types'
@@ -118,7 +119,7 @@ export function StoryLesson({ lesson, total, chapterNumber, next, complete }: Pr
               {step.metrics.map((mt) => (
                 <div className="metric" key={mt.id} data-state={mt.state}>
                   <span className="metric__label">{t(`metrics.${mt.id}`)}</span>
-                  <span className="metric__value">{metricText(t, mt)}</span>
+                  <span className="metric__value" key={metricText(t, mt)}>{metricText(t, mt)}</span>
                 </div>
               ))}
             </div>
@@ -181,6 +182,7 @@ export function StoryLesson({ lesson, total, chapterNumber, next, complete }: Pr
         </div>
       </div>
 
+      {atEnd && <Celebrate />}
       <div className="bar" ref={barRef}>
         <div className="bar__inner">
           <button className="btn" onClick={() => go(i - 1)} disabled={i === 0}>{rtl ? '→' : '←'} {t('controls.back')}</button>
