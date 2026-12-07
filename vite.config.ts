@@ -1,9 +1,9 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 
-// base './' keeps the build host- and subdomain-agnostic (hash routing, no rewrites).
+// base '/': lessons are real paths (/lessons/<n>/), so assets must load from the site root.
 export default defineConfig({
-  base: './',
+  base: '/',
   plugins: [react()],
   test: {
     environment: 'jsdom',

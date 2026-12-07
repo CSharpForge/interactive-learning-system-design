@@ -26,6 +26,8 @@ const arLessons = lessonText(import.meta.glob('../lessons/text/*.ar.json', { eag
 
 const KEY = 'ila:lang'
 function initialLanguage(): string {
+  // Prerendered pages are English; the browser re-renders in the learner's language.
+  if (typeof window === 'undefined') return 'en'
   try {
     const saved = window.localStorage.getItem(KEY)
     if (saved && LANGUAGES.some((l) => l.code === saved)) return saved
@@ -46,6 +48,7 @@ void i18n.use(initReactI18next).init({
 })
 
 export function applyDocumentLanguage(lang: string): void {
+  if (typeof document === 'undefined') return
   document.documentElement.lang = lang
   document.documentElement.dir = RTL_LANGS.includes(lang.split('-')[0]) ? 'rtl' : 'ltr'
 }

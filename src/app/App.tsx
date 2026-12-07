@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { LANGUAGES, setLanguage } from '../i18n'
-import { chapters, lessons, TOPIC } from '../lessons'
+import { chapters, lessons } from '../lessons'
 import { StoryLesson } from '../story/StoryLesson'
 import { Home } from './Home'
 import { useProgress } from './progress'
-import { lessonHref, useHashRoute } from './router'
+import { HOME_HREF, lessonHref, usePathRoute } from './router'
 import { useTheme } from './theme'
 
 function Logo() {
@@ -18,9 +18,10 @@ function Logo() {
   )
 }
 
-export function App() {
+/** `path` is only passed when prerendering; in the browser the address bar decides. */
+export function App({ path }: { path?: string } = {}) {
   const { t, i18n } = useTranslation()
-  const route = useHashRoute()
+  const route = usePathRoute(path)
   const { progress, visit, complete } = useProgress()
   const { theme, toggle } = useTheme()
   const [menuOpen, setMenuOpen] = useState(false)
@@ -33,6 +34,10 @@ export function App() {
     if (lesson) visit(lesson.number)
     window.scrollTo(0, 0)
   }, [lesson, visit])
+
+  useEffect(() => {
+    document.title = lesson ? `${t(`lessons.${lesson.id}.title`)} · ${t('app.title')}` : `${t('home.title')} · ${t('app.title')}`
+  }, [lesson, t])
 
   useEffect(() => {
     document.documentElement.classList.toggle('menu-open', menuOpen)
@@ -65,7 +70,7 @@ export function App() {
           <span aria-hidden="true">☰</span> <span className="topbar__menu-text">{t('nav.lessons')}</span>
         </button>
         <h1 className="brand">
-          <a href="#/" className="brand__link"><Logo /> <span className="brand__text">{t('app.title')}</span></a> <small>{t('app.badge')}</small>
+          <a href={HOME_HREF} className="brand__link"><Logo /> <span className="brand__text">{t('app.title')}</span></a> <small>{t('app.badge')}</small>
         </h1>
         <label className="lang">
           <span className="sr-only">{t('lang.label')}</span>
@@ -90,7 +95,7 @@ export function App() {
           <div className="bar-track"><div className="bar-fill" style={{ width: `${Math.round((done / lessons.length) * 100)}%` }} /></div>
           <span className="eyebrow">{t('home.progress', { done, total: lessons.length })}</span>
         </div>
-        <a className="btn drawer__home" href="#/" onClick={() => setMenuOpen(false)}>{t('nav.overview')}</a>
+        <a className="btn drawer__home" href={HOME_HREF} onClick={() => setMenuOpen(false)}>{t('nav.overview')}</a>
         <input className="search" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t('nav.search')} aria-label={t('nav.search')} />
         {chapters.map((c, ci) => {
           const list = visible.filter((l) => l.chapterId === c.id)
@@ -101,7 +106,7 @@ export function App() {
               <ul className="lesson-list">
                 {list.map((l) => (
                   <li key={l.id}>
-                    <a className="lesson-link" href={lessonHref(TOPIC, l.number)} onClick={() => setMenuOpen(false)} aria-current={lesson?.id === l.id ? 'page' : undefined}>
+                    <a className="lesson-link" href={lessonHref(l.number)} onClick={() => setMenuOpen(false)} aria-current={lesson?.id === l.id ? 'page' : undefined}>
                       <span className="lesson-link__num">{l.number}</span>
                       <span>{t(`lessons.${l.id}.title`)}</span>
                       {progress.completed.includes(l.number) && <span className="lesson-link__done" role="img" aria-label={t('nav.done')}>✓</span>}
@@ -124,12 +129,12 @@ export function App() {
             lesson={lesson}
             total={lessons.length}
             chapterNumber={chapterNumber}
-            next={next ? { href: lessonHref(TOPIC, next.number), id: next.id } : null}
+            next={next ? { href: lessonHref(next.number), id: next.id } : null}
             complete={complete}
           />
         ) : (
           <p>
-            {t('lesson.notFound')} <a href="#/">{t('lesson.goHome')}</a>
+            {t('lesson.notFound')} <a href={HOME_HREF}>{t('lesson.goHome')}</a>
           </p>
         )}
       </main>

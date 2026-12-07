@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { chapters, lessons, TOPIC } from '../lessons'
+import { chapters, lessons } from '../lessons'
 import { lessonHref } from './router'
 import type { Progress } from './progress'
 
@@ -20,7 +20,7 @@ export function Home({ progress }: { progress: Progress }) {
           <div className="bar-track"><div className="bar-fill" style={{ width: `${pct}%` }} /></div>
           <span className="eyebrow">{t('home.progress', { done, total: lessons.length })}</span>
         </div>
-        <a className="btn btn--cta hero__cta" href={lessonHref(TOPIC, target)}>
+        <a className="btn btn--cta hero__cta" href={lessonHref(target)}>
           <span>{started ? t('home.continue', { title: t(`lessons.${lessons[target - 1].id}.title`) }) : t('home.start')}</span>
           <span aria-hidden="true">{i18n.dir() === 'rtl' ? '←' : '→'}</span>
         </a>
@@ -40,7 +40,7 @@ export function Home({ progress }: { progress: Progress }) {
               <ul className="lesson-list">
                 {list.map((l) => (
                   <li key={l.id}>
-                    <a className="lesson-link" href={lessonHref(TOPIC, l.number)}>
+                    <a className="lesson-link" href={lessonHref(l.number)}>
                       <span className="lesson-link__num">{l.number}</span>
                       <span>{t(`lessons.${l.id}.title`)}</span>
                       {progress.completed.includes(l.number) && <span className="lesson-link__done" role="img" aria-label={t('nav.done')}>✓</span>}

@@ -1,7 +1,7 @@
 /*
  * Mobile audit. Run it in the browser on a page of the built app (e.g. `npm run preview`):
  *   const s = document.createElement('script'); s.src = '/mobile-audit.js'; document.head.append(s)
- *   await window.mobileAudit({ sizes: [[360, 740]], langs: ['en', 'ar'], routes: ['#/', '#/cicd/1'] })
+ *   await window.mobileAudit({ sizes: [[360, 740]], langs: ['en', 'ar'], routes: ['/', '/lessons/1/'] })
  * It loads each route in a hidden iframe of the given size (so media queries behave like a phone) and
  * reports: sideways overflow, touch targets under 44px, tiny text, content hidden behind the sticky bar,
  * and clipped text. Copy it to dist/ before using it (dist/ is not deployed from source).
@@ -27,12 +27,12 @@ window.mobileAudit = async function mobileAudit({ sizes, langs = ['en'], routes,
         const frame = document.createElement('iframe')
         frame.style.cssText = `position:fixed;left:0;top:0;width:${w}px;height:${h}px;border:0;visibility:hidden`
         frame.setAttribute('scrolling', 'no') // phones overlay their scrollbars, so do not let one take width here
-        frame.src = `/?audit=${w}x${h}-${lang}-${encodeURIComponent(route)}${route}`
+        frame.src = `${route}?audit=${w}x${h}-${lang}`
         document.body.append(frame)
         await new Promise((r) => (frame.onload = r))
         await sleep(450)
         const win = frame.contentWindow, doc = frame.contentDocument
-        for (const stepCount of /^#\/[\w-]+\/\d+/.test(route) ? steps : [0]) {
+        for (const stepCount of /^\/lessons\/\d+/.test(route) ? steps : [0]) {
           for (let i = 0; i < stepCount; i++) doc.querySelector('.bar .btn--cta')?.click()
           await sleep(120)
           const where = `${w}x${h} ${lang} ${route} step+${stepCount}`

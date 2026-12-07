@@ -7,7 +7,7 @@ describe('App', () => {
   beforeEach(() => {
     window.scrollTo = () => {}
     window.localStorage.clear()
-    window.location.hash = ''
+    window.history.replaceState(null, '', '/')
   })
   afterEach(cleanup)
 
@@ -16,8 +16,8 @@ describe('App', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'How big systems really work' })).toBeTruthy()
   })
 
-  it('shows lesson 1 from the hash', () => {
-    window.location.hash = '#/system-design/1'
+  it('shows lesson 1 from the path', () => {
+    window.history.replaceState(null, '', '/lessons/1/')
     render(<App />)
     expect(screen.getByRole('heading', { level: 2, name: 'Why systems fall off a cliff' })).toBeTruthy()
   })
@@ -31,14 +31,14 @@ describe('App', () => {
     expect(menu.queryByRole('link', { hidden: true, name: /Queues absorb spikes/ })).toBeNull()
   })
 
-  it('shows the requested lesson from the hash', () => {
-    window.location.hash = '#/system-design/2'
+  it('shows the requested lesson from the path', () => {
+    window.history.replaceState(null, '', '/lessons/2/')
     render(<App />)
     expect(screen.getByRole('heading', { level: 2, name: 'Scale up or scale out?' })).toBeTruthy()
   })
 
   it('handles an unknown lesson', () => {
-    window.location.hash = '#/system-design/99'
+    window.history.replaceState(null, '', '/lessons/99/')
     render(<App />)
     expect(screen.getByText(/doesn't exist/)).toBeTruthy()
   })
