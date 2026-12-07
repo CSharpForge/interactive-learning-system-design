@@ -203,7 +203,10 @@ html.menu-open { overflow: hidden; }
 /* Very narrow phones: keep the logo, drop the word next to it, so the top bar always fits. */
 @media (max-width: 380px) {
   .brand__text { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .topbar { gap: 0.4rem; }
+  /* Five controls (menu, logo, language, GitHub, theme) must fit in 320px. */
+  .topbar { gap: 0.3rem; padding-inline: max(0.6rem, env(safe-area-inset-left)) max(0.6rem, env(safe-area-inset-right)); }
+  .topbar > .btn:first-child { padding-inline: 0.75rem; min-width: 44px; }
+  .topbar .btn--icon { min-width: 44px; }
   .lang select { padding-inline: 0.4rem; }
 }
 /* The footer is the last thing on the page, so it leaves exactly as much room at the bottom as the sticky bar takes. */
