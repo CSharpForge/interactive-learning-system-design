@@ -206,8 +206,14 @@ html.menu-open { overflow: hidden; }
   .topbar { gap: 0.4rem; }
   .lang select { padding-inline: 0.4rem; }
 }
-/* The page leaves exactly as much room at the bottom as the sticky bar takes. */
-.page { padding-bottom: calc(var(--bar-h, 96px) + 1.5rem); }
+/* The footer is the last thing on the page, so it leaves exactly as much room at the bottom as the sticky bar takes. */
+.page { padding-bottom: 1.5rem; }
+.site-footer {
+  width: min(1120px, 100%); margin-inline: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 1.25rem;
+  padding: 0.5rem max(1rem, env(safe-area-inset-right)) calc(var(--bar-h, env(safe-area-inset-bottom)) + 1rem) max(1rem, env(safe-area-inset-left));
+  border-top: 1.5px dashed var(--line); font-size: var(--fs-sm); color: var(--ink-2); text-align: center;
+}
+.site-footer a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--ink); text-underline-offset: 3px; }
 .bar .btn--cta > span:first-child { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
 @media (max-width: 360px) {

@@ -8,6 +8,9 @@ import { useProgress } from './progress'
 import { HOME_HREF, lessonHref, usePathRoute } from './router'
 import { useTheme } from './theme'
 
+// Set in vite.config.ts from the package name: every app has its own public repo.
+declare const __REPO_URL__: string
+
 function Logo() {
   return (
     <svg viewBox="0 0 32 32" aria-hidden="true">
@@ -138,6 +141,12 @@ export function App({ path }: { path?: string } = {}) {
           </p>
         )}
       </main>
+
+      <footer className="site-footer">
+        <span className="site-footer__note">{t('footer.openSource')}</span>
+        <a href={`${__REPO_URL__}/blob/main/LICENSE`} rel="license">{t('footer.license')}</a>
+        <a href={__REPO_URL__}>{t('footer.source')}</a>
+      </footer>
     </>
   )
 }

@@ -70,3 +70,7 @@ docker run --rm -p 8080:80 interactive-learning-system-design
 The teaching approach (one topic per app, short step-by-step lessons with a visual that
 responds to you) is inspired by the interactive learning apps of
 [Dilum Sanjaya](https://dilum.dev). All lessons, diagrams and styling here are original.
+
+## License
+
+[MIT](LICENSE). Free and open source.

@@ -84,7 +84,7 @@ window.mobileAudit = async function mobileAudit({ sizes, langs = ['en'], routes,
             await sleep(60)
             const barTop = bar.getBoundingClientRect().top
             const page = doc.querySelector('.page')
-            const kids = [...(page?.querySelector('article, .home')?.children ?? [])].filter((k) => !k.classList.contains('bar'))
+            const kids = [...(page?.querySelector('article, .home')?.children ?? []), ...doc.querySelectorAll('.site-footer > *')].filter((k) => !k.classList.contains('bar'))
             const last = kids.at(-1)
             const lastBottom = last ? last.getBoundingClientRect().bottom : 0
             if (lastBottom > barTop + 1) add('hidden-by-bar', where, `content ends ${Math.round(lastBottom - barTop)}px below the top of the bar`)

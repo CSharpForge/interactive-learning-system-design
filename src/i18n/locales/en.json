@@ -238,5 +238,10 @@
     "correct": "Correct!",
     "wrong": "Not quite.",
     "again": "Try again"
+  },
+  "footer": {
+    "openSource": "Free and open source.",
+    "license": "MIT License",
+    "source": "Source code on GitHub"
   }
 }
