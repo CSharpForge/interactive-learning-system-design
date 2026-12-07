@@ -12,7 +12,8 @@
     "lessonOf": "Lesson {{n}} of {{total}}",
     "overview": "Course overview",
     "search": "Search lessons",
-    "noResults": "No lesson matches your search."
+    "noResults": "No lesson matches your search.",
+    "github": "Source code on GitHub"
   },
   "lang": {
     "label": "Language"

@@ -49,5 +49,7 @@ describe('App', () => {
     const source = footer.getByRole('link', { name: 'Source code on GitHub' }).getAttribute('href')
     expect(source).toMatch(/^https:\/\/github\.com\/CSharpForge\/interactive-learning-[a-z-]+$/)
     expect(footer.getByRole('link', { name: 'MIT License' }).getAttribute('href')).toBe(`${source}/blob/main/LICENSE`)
+    const header = within(document.querySelector<HTMLElement>('.topbar')!)
+    expect(header.getByRole('link', { name: 'Source code on GitHub' }).getAttribute('href')).toBe(source)
   })
 })
