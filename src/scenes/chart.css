@@ -9,6 +9,6 @@
 .chart__label { fill: var(--ink); font: 700 14px var(--font); }
 .chart__curve { fill: none; stroke: var(--ink); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
 .chart__drop { stroke: var(--ink); stroke-width: 1.8; stroke-dasharray: 3 5; opacity: 0.7; }
-.chart__dot { fill: var(--accent); stroke: var(--ink); stroke-width: 3; transition: cx var(--t-teach) var(--ease), cy var(--t-teach) var(--ease); }
+.chart__dot { fill: var(--accent); stroke: var(--ink); stroke-width: 3; }
 .chart__chip rect { fill: var(--ink); }
 .chart__chip text { fill: var(--paper); font: 700 13px var(--mono); }

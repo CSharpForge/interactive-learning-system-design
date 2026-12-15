@@ -3,7 +3,8 @@ import { GAUGE_W, IsoBlock, platformExtent } from './IsoBlock'
 import { Lane } from './Lane'
 import { GLYPH, MODELS } from './models'
 import { chipWidth, labelWidth } from './labels'
-import { makeProject, viewBoxFor } from './iso'
+import { makeProject } from './iso'
+import { useCamera, useTween } from './tween'
 import type { RouteState } from '../story/types'
 import { chipText } from '../story/text'
 import './iso.css'
@@ -33,13 +34,13 @@ export function RouteScene({ state }: { state: RouteState }) {
     return <Lane key={node.id} a={a} b={b} lit={s === 'running' || s === 'ok' || s === 'fail'} busy={s === 'running'} />
   })
 
-  const atIdx = Math.min(state.at, n - 1)
-  const at = pos[atIdx]
-  const atNode = state.nodes[atIdx]
+  // The packet glides along the route (through every node in between), floating above each node's model and pills.
   const k = half / 0.65
-  const modelH = ((atNode.icon && MODELS[atNode.icon]) || GLYPH).H * k
-  // The packet floats above its node's model and any pills over it.
-  const pk = project(at.x, at.y, modelH + (atNode.gauge != null ? 0.85 : 0) + (atNode.note ? 0.85 : 0) + 0.8)
+  const lift = state.nodes.map((node) => ((node.icon && MODELS[node.icon]) || GLYPH).H * k + (node.gauge != null ? 0.85 : 0) + (node.note ? 0.85 : 0) + 0.8)
+  const atF = Math.max(0, Math.min(useTween({ at: Math.min(state.at, n - 1) }).at, n - 1))
+  const i0 = Math.floor(atF), i1 = Math.min(i0 + 1, n - 1), f = atF - i0
+  const lerp = (a: number, b: number) => a + (b - a) * f
+  const pk = project(lerp(pos[i0].x, pos[i1].x), lerp(pos[i0].y, pos[i1].y), lerp(lift[i0], lift[i1]))
 
   // Crop the view to the drawing so it renders as large as the screen allows.
   const labels = state.nodes.map((node) => t(node.labelKey ?? `nodes.${node.id}`))
@@ -54,8 +55,10 @@ export function RouteScene({ state }: { state: RouteState }) {
   const minX = Math.min(...xs.map((x, i) => x - ext[i]), ...xs.filter((x) => x > mid).map((x) => x - PK))
   const maxX = Math.max(...xs.map((x, i) => x + ext[i]), ...xs.filter((x) => x <= mid).map((x) => x + PK))
 
+  const viewBox = useCamera(minX, maxX - minX, total)
+
   return (
-    <svg className="iso-scene" viewBox={viewBoxFor(minX, maxX, total)} role="img" aria-label={t('scene.route')}>
+    <svg className="iso-scene" viewBox={viewBox} role="img" aria-label={t('scene.route')}>
       <g className="iso-grid">{grid}</g>
       {lanes}
       {state.nodes.map((node, i) => (

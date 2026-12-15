@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { chipText } from '../story/text'
 import { latencyAt } from '../story/latency'
 import type { ChartState } from '../story/types'
+import { useTween } from './tween'
 import './chart.css'
 
 const X0 = 52, X1 = 340, Y0 = 26, Y1 = 232
@@ -17,8 +18,10 @@ export function ChartScene({ state }: { state: ChartState }) {
     const l = i / 100
     pts.push(`${i === 0 ? 'M' : 'L'}${xFor(l).toFixed(1)} ${yFor(latencyAt(l)).toFixed(1)}`)
   }
-  const mx = xFor(state.load)
-  const my = yFor(latencyAt(state.load))
+  // The dot slides along the curve to the new load instead of jumping there.
+  const load = useTween({ load: state.load }).load
+  const mx = xFor(load)
+  const my = yFor(latencyAt(load))
   const chip = chipText(t, state.chip)
   const cw = chip ? Math.max(60, chip.length * 8 + 22) : 0
   const cx = Math.min(Math.max(mx, X0 + cw / 2), X1 - cw / 2)

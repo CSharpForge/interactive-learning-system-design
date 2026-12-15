@@ -192,3 +192,13 @@ export function PauseIcon() {
 export function ResetIcon() {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7" /><path d="M3 4v5h5" /></svg>
 }
+/** Animations on (speed lines behind a ball) or off (the same, struck through). */
+export function MotionIcon({ on }: { on: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="16" cy="12" r="4.5" />
+      <path d="M2.5 8h6M4.5 12h4M2.5 16h6" />
+      {!on && <path d="M3 21L21 3" />}
+    </svg>
+  )
+}

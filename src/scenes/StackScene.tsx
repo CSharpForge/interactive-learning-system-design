@@ -3,6 +3,7 @@ import { poly, UNIT } from './iso'
 import { chipText } from '../story/text'
 import type { StackState } from '../story/types'
 import { chipWidth } from './labels'
+import { useCamera } from './tween'
 import './iso.css'
 
 const COS = 0.866
@@ -19,9 +20,20 @@ export function StackScene({ state }: { state: StackState }) {
   const baseY = 70 + n * PITCH * UNIT * 0.9
   const proj = (x: number, y: number, z: number) => ({ x: CX + (x - y) * UNIT * COS, y: baseY + (x + y) * UNIT * 0.5 - z * UNIT * 0.9 })
   const height = baseY + 70
+  // Widen the drawing when a label and its chip need more than the default width, so nothing is cut off.
+  const rowWidth = Math.max(
+    ...state.layers.map((l) => {
+      const label = t(l.labelKey ?? `nodes.${l.id}`)
+      const c = chipText(t, l.chip)
+      return Math.max(70, label.length * 8.6 + 26) + (c ? 6 + chipWidth(c) : 0)
+    }),
+  )
+  const width = Math.max(360, Math.ceil(LABEL_X + rowWidth + 14))
+
+  const viewBox = useCamera(0, width, height)
 
   return (
-    <svg className="iso-scene iso-scene--stack" viewBox={`0 0 360 ${height}`} role="img" aria-label={t('scene.stack')}>
+    <svg className="iso-scene iso-scene--stack" viewBox={viewBox} role="img" aria-label={t('scene.stack')}>
       {[...state.layers].reverse().map((layer, ri) => {
         const i = n - 1 - ri // index from the top
         const z0 = ri * PITCH

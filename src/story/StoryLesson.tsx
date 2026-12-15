@@ -1,15 +1,38 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { useTranslation } from 'react-i18next'
-import { PauseIcon, PlayIcon, ResetIcon } from '../scenes/Icon'
+import { MotionIcon, PauseIcon, PlayIcon, ResetIcon } from '../scenes/Icon'
+import { useMotion } from '../app/motion'
 import { Scene } from '../scenes/Scene'
+import { roundLike, useTween } from '../scenes/tween'
 import type { NumberedLesson } from '../lessons'
 import { Celebrate } from './Celebrate'
 import { Controls } from './Controls'
 import { DeepDive } from './DeepDive'
 import { metricText, resolveParams } from './text'
-import type { Params, ParamValue, Tag } from './types'
+import type { Metric, Params, ParamValue, Tag } from './types'
 
-const STEP_MS = 2600
+/** Autoplay holds each step long enough to read it: a base time plus a little per character, within limits. */
+const stepMs = (text: string) => Math.round(Math.min(8000, Math.max(4000, 2600 + text.length * 28)))
+
+const onVisibility = (cb: () => void) => {
+  document.addEventListener('visibilitychange', cb)
+  return () => document.removeEventListener('visibilitychange', cb)
+}
+const pageVisible = () => document.visibilityState !== 'hidden'
+
+/** A metric tile whose number counts to its new value when the step changes. */
+function MetricTile({ m }: { m: Metric }) {
+  const { t } = useTranslation()
+  const n = useTween(m.n === null ? {} : { n: m.n }, 600, true).n
+  const finalText = metricText(t, m)
+  const text = m.n === null || n === undefined ? finalText : metricText(t, { ...m, n: roundLike(n, m.n) })
+  return (
+    <div className="metric" data-state={m.state}>
+      <span className="metric__label">{t(`metrics.${m.id}`)}</span>
+      <span className="metric__value" key={finalText}>{text}</span>
+    </div>
+  )
+}
 const TAG_CHIP: Record<Tag, string> = { trigger: 'lilac', build: 'sky', test: 'peach', deploy: 'mint', problem: 'peach', idea: 'butter', result: 'mint' }
 const LEGEND: Record<string, string> = { running: 'var(--run)', ok: 'var(--ok)', fail: 'var(--bad)', skipped: 'var(--paper)' }
 
@@ -27,7 +50,10 @@ export function StoryLesson({ lesson, total, chapterNumber, next, complete }: Pr
   const [params, setParams] = useState<Params>(lesson.defaults)
   const steps = useMemo(() => lesson.story(params), [lesson, params])
   const [index, setIndex] = useState(0)
-  const [playing, setPlaying] = useState(false)
+  // The story plays by itself when the lesson opens (also with reduced motion: steps change, nothing slides).
+  const [playing, setPlaying] = useState(true)
+  const { motion, toggle: toggleMotion } = useMotion()
+  const visible = useSyncExternalStore(onVisibility, pageVisible, () => true)
   const stepperRef = useRef<HTMLOListElement>(null)
   const barRef = useRef<HTMLDivElement>(null)
 
@@ -36,14 +62,24 @@ export function StoryLesson({ lesson, total, chapterNumber, next, complete }: Pr
   const step = steps[i]
   const atEnd = i >= last
   const running = playing && !atEnd
+  const ticking = running && visible
 
   const go = useCallback((n: number) => setIndex(Math.max(0, Math.min(n, last))), [last])
 
+  const base = lesson.textBase ?? `lessons.${lesson.id}.steps`
+  const textFor = (s: (typeof steps)[number], field: string) => {
+    const controlParams: Record<string, string | number> = {}
+    for (const [k, v] of Object.entries(params)) if (typeof v !== 'boolean') controlParams[k] = v
+    return t(`${base}.${s.text ?? s.key}.${field}`, { ...controlParams, ...resolveParams(t, s.params) })
+  }
+  const holdMs = stepMs(textFor(step, 'title') + textFor(step, 'body'))
+
+  // Autoplay: wait on each step, then move on. Pauses while the tab is hidden; stops on the last step.
   useEffect(() => {
-    if (!running) return
-    const id = window.setTimeout(() => go(i + 1), STEP_MS)
+    if (!ticking) return
+    const id = window.setTimeout(() => go(i + 1), holdMs)
     return () => window.clearTimeout(id)
-  }, [running, i, go])
+  }, [ticking, i, go, holdMs])
 
   // Keep the current step dot in view when the row scrolls sideways (many steps on a small screen).
   useEffect(() => {
@@ -86,16 +122,17 @@ export function StoryLesson({ lesson, total, chapterNumber, next, complete }: Pr
     return () => window.removeEventListener('keydown', onKey)
   }, [go, i])
 
-  const base = lesson.textBase ?? `lessons.${lesson.id}.steps`
-  const textFor = (s: (typeof steps)[number], field: string) => {
-    const controlParams: Record<string, string | number> = {}
-    for (const [k, v] of Object.entries(params)) if (typeof v !== 'boolean') controlParams[k] = v
-    return t(`${base}.${s.text ?? s.key}.${field}`, { ...controlParams, ...resolveParams(t, s.params) })
+  // Changing a control regenerates the story and keeps the step; autoplay carries on if it was on.
+  const onChange = (id: string, value: ParamValue) => setParams((p) => ({ ...p, [id]: value }))
+  const restart = () => {
+    setIndex(0)
+    setPlaying(true)
   }
-
-  const onChange = (id: string, value: ParamValue) => {
-    setParams((p) => ({ ...p, [id]: value }))
-    setPlaying(false)
+  const togglePlay = () => {
+    if (atEnd) {
+      setIndex(0)
+      setPlaying(true)
+    } else setPlaying((v) => !v)
   }
 
   return (
@@ -117,15 +154,13 @@ export function StoryLesson({ lesson, total, chapterNumber, next, complete }: Pr
         <div className="col-scene">
           <section className="card scene-card">
             <div className="metrics" style={{ '--cols': step.metrics.length } as React.CSSProperties}>
-              {step.metrics.map((mt) => (
-                <div className="metric" key={mt.id} data-state={mt.state}>
-                  <span className="metric__label">{t(`metrics.${mt.id}`)}</span>
-                  <span className="metric__value" key={metricText(t, mt)}>{metricText(t, mt)}</span>
-                </div>
-              ))}
+              {step.metrics.map((mt) => <MetricTile key={mt.id} m={mt} />)}
             </div>
 
             <Scene state={step.scene} />
+            <div className="autoplay" aria-hidden="true">
+              {ticking && <span className="autoplay__fill" key={`${i}:${holdMs}`} style={{ '--step-ms': `${holdMs}ms` } as React.CSSProperties} />}
+            </div>
 
             <div className="scene-controls">
               <div className="legend" aria-hidden="true">
@@ -133,11 +168,14 @@ export function StoryLesson({ lesson, total, chapterNumber, next, complete }: Pr
                   <span key={k}><i style={{ background: LEGEND[k] }} />{t(`legend.${k}`)}</span>
                 ))}
               </div>
-              <button className="btn btn--icon" onClick={() => { setIndex(0); setPlaying(false) }} aria-label={t('controls.reset')} title={t('controls.reset')} disabled={i === 0}>
+              <button className="btn btn--icon" onClick={restart} aria-label={t('controls.reset')} title={t('controls.reset')} disabled={i === 0}>
                 <ResetIcon />
               </button>
-              <button className="btn btn--icon" onClick={() => setPlaying((v) => !v)} aria-label={running ? t('controls.pause') : t('controls.play')} title={running ? t('controls.pause') : t('controls.play')} disabled={atEnd}>
+              <button className="btn btn--icon" onClick={togglePlay} aria-label={running ? t('controls.pause') : t('controls.play')} title={running ? t('controls.pause') : t('controls.play')}>
                 {running ? <PauseIcon /> : <PlayIcon />}
+              </button>
+              <button className="btn btn--icon" onClick={toggleMotion} aria-pressed={motion === 'full'} aria-label={t('controls.motion')} title={t('controls.motion')}>
+                <MotionIcon on={motion === 'full'} />
               </button>
             </div>
 
@@ -163,7 +201,7 @@ export function StoryLesson({ lesson, total, chapterNumber, next, complete }: Pr
             </ol>
           </section>
 
-          <section className="card step-card" key={step.key} aria-live="polite">
+          <section className="card step-card" key={step.key} aria-live={running ? 'off' : 'polite'}>
             <div className="step-top">
               <span className="eyebrow">{t('stepper.position', { n: i + 1, total: steps.length })}</span>
               <span className={`chip chip--${TAG_CHIP[step.tag]}`}>{t(`tags.${step.tag}`)}</span>

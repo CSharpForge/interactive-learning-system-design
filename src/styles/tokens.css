@@ -69,6 +69,5 @@
   --red-t: #ff7a6b;    --red-l: #de5a4b;    --red-r: #bb4234;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  :root { --t-ui: 0ms; --t-teach: 0ms; }
-}
+/* Reduced motion: no movement, but colours still fade so a change of state is easy to follow. */
+:root:where([data-motion='reduced']) { --t-ui: 0ms; --t-teach: 300ms; }

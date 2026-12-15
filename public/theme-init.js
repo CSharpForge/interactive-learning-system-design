@@ -7,3 +7,12 @@ try {
 } catch (e) {}
 document.documentElement.dataset.theme = t
 if (t === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#191d3d')
+
+// Animations follow the system's reduced-motion setting unless the learner chose on or off in a lesson.
+var m = 'full'
+try {
+  var sm = localStorage.getItem('ila:motion')
+  if (sm === 'full' || sm === 'reduced') m = sm
+  else if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) m = 'reduced'
+} catch (e) {}
+document.documentElement.dataset.motion = m

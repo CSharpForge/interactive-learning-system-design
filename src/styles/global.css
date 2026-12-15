@@ -78,13 +78,16 @@ a { color: inherit; }
 .metric[data-state='fail'] { border-inline-start-color: var(--bad); background: color-mix(in srgb, var(--bad) 14%, var(--paper)); }
 .metric[data-state='running'] { border-inline-start-color: var(--run); }
 .metric[data-state='skipped'] { opacity: 0.55; }
+.autoplay { height: 4px; margin-top: 0.4rem; border-radius: 2px; background: var(--line); overflow: hidden; }
+.autoplay__fill { display: block; height: 100%; background: var(--accent); transform-origin: left center; }
+:root[dir='rtl'] .autoplay__fill { transform-origin: right center; }
 .scene-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-top: 0.6rem; }
 .legend { display: flex; flex-wrap: wrap; gap: 0.2rem 0.9rem; font-family: var(--mono); font-size: 0.75rem; color: var(--ink-2); margin-inline-end: auto; }
 .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-inline-end: 0.35rem; border: 1.5px solid var(--ink); }
-.controls-panel { display: grid; gap: 0.9rem; margin-top: 0.8rem; padding-top: 0.8rem; border-top: 2px dashed var(--line); }
+.controls-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; margin-top: 0.8rem; padding-top: 0.8rem; border-top: 2px dashed var(--line); }
 .control { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; }
 .control > label, .control > span { font-weight: 600; }
-.control select { min-height: 46px; max-width: 100%; padding: 0 0.8rem; border: var(--border); border-radius: var(--radius-sm); background: var(--paper); box-shadow: var(--shadow-sm); }
+.control select { min-height: 46px; min-width: 0; max-width: 100%; padding: 0 0.8rem; border: var(--border); border-radius: var(--radius-sm); background: var(--paper); box-shadow: var(--shadow-sm); }
 .switch { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 46px; padding: 0 0.9rem 0 0.4rem; border: var(--border); border-radius: 999px; background: var(--paper-2); box-shadow: var(--shadow-sm); cursor: pointer; font-weight: 600; }
 .switch__knob { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--ink); background: var(--paper); transition: transform var(--t-ui) var(--ease), background var(--t-ui); }
 .switch[aria-checked='true'] { background: var(--tag-mint); }

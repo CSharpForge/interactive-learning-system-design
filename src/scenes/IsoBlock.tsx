@@ -5,23 +5,26 @@ import { Box } from './kit'
 import { GLYPH, MODELS } from './models'
 import { chipWidth, labelWidth } from './labels'
 import type { Hue, Status } from '../story/types'
+import { useTween } from './tween'
 
 interface BadgeProps { status: Status; cx: number; cy: number }
 function Badge({ status, cx, cy }: BadgeProps) {
   if (status === 'idle') return null
   return (
     <g className={`badge badge--${status}`} transform={`translate(${cx} ${cy})`}>
-      <circle r="11" />
-      {status === 'ok' && <path d="M-5 0.5l3.5 3.5L5.5-3.5" />}
-      {status === 'fail' && <path d="M-4-4l8 8M4-4l-8 8" />}
-      {status === 'skipped' && <path d="M-5 0h10" />}
-      {status === 'running' && (
-        <>
-          <circle className="dot d1" cx="-5" cy="0" r="1.8" />
-          <circle className="dot d2" cx="0" cy="0" r="1.8" />
-          <circle className="dot d3" cx="5" cy="0" r="1.8" />
-        </>
-      )}
+      <g className="badge__in">
+        <circle r="11" />
+        {status === 'ok' && <path d="M-5 0.5l3.5 3.5L5.5-3.5" />}
+        {status === 'fail' && <path d="M-4-4l8 8M4-4l-8 8" />}
+        {status === 'skipped' && <path d="M-5 0h10" />}
+        {status === 'running' && (
+          <>
+            <circle className="dot d1" cx="-5" cy="0" r="1.8" />
+            <circle className="dot d2" cx="0" cy="0" r="1.8" />
+            <circle className="dot d3" cx="5" cy="0" r="1.8" />
+          </>
+        )}
+      </g>
     </g>
   )
 }
@@ -68,8 +71,10 @@ export function IsoBlock({ proj, x, y, half: S, hue, status, icon, label, chip, 
   const shadow = p(0, 0, -T)
 
   let pillY = topPt.y - 22
-  const gaugePct = gauge ?? null
-  const tone = gaugePct === null ? 'ok' : gaugePct >= 90 ? 'bad' : gaugePct >= 70 ? 'warn' : 'ok'
+  // The gauge fills and counts toward its new value instead of jumping to it.
+  const shownGauge = useTween({ g: gauge ?? 0 }, undefined, true).g
+  const gaugePct = gauge == null ? null : shownGauge
+  const tone = gauge == null ? 'ok' : gauge >= 90 ? 'bad' : gauge >= 70 ? 'warn' : 'ok'
   const noteW = note ? chipWidth(note) + 14 : 0
 
   return (
@@ -106,7 +111,7 @@ export function IsoBlock({ proj, x, y, half: S, hue, status, icon, label, chip, 
         )
       })()}
       {note && (
-        <g className={`pill pill--note ${status === 'fail' ? 'pill--warn' : ''}`} transform={`translate(${topPt.x} ${pillY})`}>
+        <g key={note} className={`pill pill--note ${status === 'fail' ? 'pill--warn' : ''}`} transform={`translate(${topPt.x} ${pillY})`}>
           <rect className="pill__bg" x={-noteW / 2} y="-13" width={noteW} height="26" rx="13" />
           <text textAnchor="middle" dominantBaseline="central">{note}</text>
         </g>
@@ -117,12 +122,12 @@ export function IsoBlock({ proj, x, y, half: S, hue, status, icon, label, chip, 
         <text textAnchor="middle" dominantBaseline="central">{label}</text>
       </g>
       {chip && (
-        <g transform={`translate(${topPt.x} ${front.y + 51})`} className="iso__chip">
+        <g key={chip} transform={`translate(${topPt.x} ${front.y + 51})`} className="iso__chip">
           <rect x={-cw / 2} y="-12" width={cw} height="24" rx="12" />
           <text textAnchor="middle" dominantBaseline="central">{chip}</text>
         </g>
       )}
-      <Badge status={status} cx={topPt.x + 34} cy={Math.max(topPt.y, p(0, 0, 0.5).y - 26) + 6} />
+      <Badge key={status} status={status} cx={topPt.x + 34} cy={Math.max(topPt.y, p(0, 0, 0.5).y - 26) + 6} />
     </g>
   )
 }

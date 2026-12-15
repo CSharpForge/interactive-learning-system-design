@@ -2,7 +2,8 @@ import { useTranslation } from 'react-i18next'
 import { GAUGE_W, IsoBlock, platformExtent } from './IsoBlock'
 import { Lane } from './Lane'
 import { chipWidth, labelWidth } from './labels'
-import { makeProject, viewBoxFor } from './iso'
+import { makeProject } from './iso'
+import { useCamera, useTween } from './tween'
 import type { FleetState } from '../story/types'
 import { chipText } from '../story/text'
 import './iso.css'
@@ -16,13 +17,18 @@ export function FleetScene({ state }: { state: FleetState }) {
   const n = state.servers.length
   const cols = n === 1 ? 1 : 2
   // Column step goes right-and-down, row step goes left-and-down, so the grid is narrow but tall on screen.
-  const pos = state.servers.map((_, i) => {
+  const goal = state.servers.map((_, i) => {
     const c = i % cols, r = Math.floor(i / cols)
     return { x: c * SIDE.x + r * SIDE.y, y: c * SIDE.y + r * SIDE.x }
   })
   // Screen-up on the isometric floor is (-x, -y): put the balancer above the servers' horizontal centre.
-  const mid = pos.reduce((a, p) => a + (p.x - p.y), 0) / n
-  const lbPos = { x: (mid - 10.5) / 2, y: (-mid - 10.5) / 2 }
+  const mid = goal.reduce((a, p) => a + (p.x - p.y), 0) / n
+  const target: Record<string, number> = { 'lb.x': (mid - 10.5) / 2, 'lb.y': (-mid - 10.5) / 2 }
+  state.servers.forEach((s, i) => { target[`${s.id}.x`] = goal[i].x; target[`${s.id}.y`] = goal[i].y })
+  // When servers join, the others glide to their new places instead of jumping there.
+  const v = useTween(target)
+  const pos = state.servers.map((s) => ({ x: v[`${s.id}.x`], y: v[`${s.id}.y`] }))
+  const lbPos = { x: v['lb.x'], y: v['lb.y'] }
   const { project, height: viewH } = makeProject([lbPos, ...pos], 122)
   const total = viewH(134)
   const half = 0.5, height = 0.7
@@ -39,9 +45,9 @@ export function FleetScene({ state }: { state: FleetState }) {
   ))
 
   const blocks = [
-    { id: state.lb.id, x: lbPos.x, y: lbPos.y, hue: state.lb.hue, status: state.lb.status, icon: state.lb.icon, chip: state.lb.chip, labelKey: state.lb.labelKey, stack: state.lb.stack, gauge: state.lb.gauge, note: state.lb.note },
-    ...state.servers.map((s, i) => ({ id: s.id, x: pos[i].x, y: pos[i].y, hue: s.hue, status: s.status, icon: s.icon ?? 'server', chip: s.chip, labelKey: s.labelKey, stack: s.stack, gauge: s.gauge, note: s.note })),
-  ].sort((p, q) => p.x + p.y - (q.x + q.y))
+    { id: state.lb.id, depth: target['lb.x'] + target['lb.y'], x: lbPos.x, y: lbPos.y, hue: state.lb.hue, status: state.lb.status, icon: state.lb.icon, chip: state.lb.chip, labelKey: state.lb.labelKey, stack: state.lb.stack, gauge: state.lb.gauge, note: state.lb.note },
+    ...state.servers.map((s, i) => ({ id: s.id, depth: goal[i].x + goal[i].y, x: pos[i].x, y: pos[i].y, hue: s.hue, status: s.status, icon: s.icon ?? 'server', chip: s.chip, labelKey: s.labelKey, stack: s.stack, gauge: s.gauge, note: s.note })),
+  ].sort((p, q) => p.depth - q.depth) // by where nodes are going, so the order does not flip mid-glide
 
   const ext = blocks.map((b) => {
     const c = chipText(t, b.chip)
@@ -49,9 +55,11 @@ export function FleetScene({ state }: { state: FleetState }) {
     return Math.max(platformExtent(half), labelWidth(t(b.labelKey ?? `nodes.${b.id}`)) / 2, c ? chipWidth(c) / 2 : 0, b.gauge != null ? GAUGE_W / 2 : 0, nt ? chipWidth(nt) / 2 + 8 : 0) + 6
   })
   const xs = blocks.map((b) => project(b.x, b.y).x)
+  const minX = Math.min(...xs.map((x, i) => x - ext[i]))
+  const viewBox = useCamera(minX, Math.max(...xs.map((x, i) => x + ext[i])) - minX, total)
 
   return (
-    <svg className="iso-scene iso-scene--fleet" viewBox={viewBoxFor(Math.min(...xs.map((x, i) => x - ext[i])), Math.max(...xs.map((x, i) => x + ext[i])), total)} role="img" aria-label={t('scene.fleet')}>
+    <svg className="iso-scene iso-scene--fleet" viewBox={viewBox} role="img" aria-label={t('scene.fleet')}>
       <g className="iso-grid">{grid}</g>
       {lanes}
       {blocks.map((b) => (

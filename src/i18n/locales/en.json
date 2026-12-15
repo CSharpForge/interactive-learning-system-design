@@ -43,6 +43,7 @@
     "play": "Play",
     "pause": "Pause",
     "reset": "Start over",
+    "motion": "Animations",
     "back": "Back",
     "next": "Next: {{title}}",
     "nextLesson": "Next lesson: {{title}}",
