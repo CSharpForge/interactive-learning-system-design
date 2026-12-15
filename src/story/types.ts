@@ -63,6 +63,8 @@ export interface Step {
   scene: SceneState
   metrics: Metric[]
   params?: TextParams
+  /** 1-based lines of the lesson's code listing that this step is about. */
+  lines?: number[]
 }
 
 export type ParamValue = string | number | boolean
@@ -81,6 +83,8 @@ export interface Lesson {
   controls: Control[]
   defaults: Params
   story: (p: Params) => Step[]
+  /** Optional code listing shown under the step text; its highlighted lines follow `Step.lines`. */
+  code?: { lang: string; source: (p: Params) => string }
 }
 
 export interface Chapter { id: string; lessons: Lesson[] }

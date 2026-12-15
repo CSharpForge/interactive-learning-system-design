@@ -40,9 +40,9 @@ window.mobileAudit = async function mobileAudit({ sizes, langs = ['en'], routes,
 
           if (doc.documentElement.scrollWidth > vw + 1) add('overflow-x', where, `page is ${doc.documentElement.scrollWidth}px wide in a ${vw}px viewport`)
 
-          // elements poking outside the viewport (ignore scroll containers and the closed drawer)
+          // elements poking outside the viewport (ignore scroll containers, the code listing's lines and the closed drawer)
           for (const el of doc.querySelectorAll('body *')) {
-            if (el.closest('.stepper, .iso-grid, .drawer:not([data-open="true"]), .sr-only') || el.matches('.iso-grid')) continue
+            if (el.closest('.stepper, .iso-grid, .drawer:not([data-open="true"]), .sr-only') || el.matches('.iso-grid, .code *')) continue
             const r = el.getBoundingClientRect()
             if (r.width === 0 || r.height === 0) continue
             if (r.right > vw + 1 || r.left < -1) add('outside-viewport', where, label(el))

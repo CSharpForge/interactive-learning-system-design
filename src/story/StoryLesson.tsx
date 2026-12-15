@@ -6,6 +6,7 @@ import { Scene } from '../scenes/Scene'
 import { roundLike, useTween } from '../scenes/tween'
 import type { NumberedLesson } from '../lessons'
 import { Celebrate } from './Celebrate'
+import { CodePanel } from './CodePanel'
 import { Controls } from './Controls'
 import { DeepDive } from './DeepDive'
 import { metricText, resolveParams } from './text'
@@ -213,6 +214,8 @@ export function StoryLesson({ lesson, total, chapterNumber, next, complete }: Pr
               <ul><li>{textFor(step, 'changed')}</li></ul>
             </div>
           </section>
+
+          {lesson.code && <CodePanel lang={lesson.code.lang} source={lesson.code.source(params)} lines={step.lines} />}
 
           <aside className="notice">
             <p className="eyebrow">{t('lesson.notice')}</p>

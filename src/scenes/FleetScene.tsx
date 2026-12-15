@@ -22,7 +22,7 @@ export function FleetScene({ state }: { state: FleetState }) {
     return { x: c * SIDE.x + r * SIDE.y, y: c * SIDE.y + r * SIDE.x }
   })
   // Screen-up on the isometric floor is (-x, -y): put the balancer above the servers' horizontal centre.
-  const mid = goal.reduce((a, p) => a + (p.x - p.y), 0) / n
+  const mid = n ? goal.reduce((a, p) => a + (p.x - p.y), 0) / n : 0
   const target: Record<string, number> = { 'lb.x': (mid - 10.5) / 2, 'lb.y': (-mid - 10.5) / 2 }
   state.servers.forEach((s, i) => { target[`${s.id}.x`] = goal[i].x; target[`${s.id}.y`] = goal[i].y })
   // When servers join, the others glide to their new places instead of jumping there.

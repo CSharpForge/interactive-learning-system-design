@@ -1,0 +1,28 @@
+/* Code listing whose highlighted lines follow the story (CodePanel). Code always reads left to right. */
+.code-card { padding: 0.35rem 0.4rem 0.5rem; min-width: 0; }
+.code-card summary {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.75rem;
+  min-height: 44px; padding: 0.55rem 0.7rem; cursor: pointer; border-radius: var(--radius-sm);
+  list-style-position: inside;
+}
+.code-card summary .eyebrow { color: var(--ink); font-weight: 700; }
+.code-card__hint { font-size: var(--fs-sm); color: var(--ink-2); }
+.code-card summary:focus-visible { outline: 3px solid var(--run); outline-offset: 2px; }
+
+.code {
+  margin: 0.2rem 0.3rem 0; padding: 0.55rem 0; max-height: 26rem; overflow: auto; overscroll-behavior: contain;
+  background: var(--paper-2); border: 2px solid var(--line); border-radius: var(--radius-sm);
+  font: 500 0.8125rem/1.55 var(--mono); color: var(--ink); text-align: left; tab-size: 4;
+}
+.code:focus-visible { outline: 3px solid var(--run); outline-offset: 2px; }
+.code code { display: block; min-width: max-content; font: inherit; }
+.code__line {
+  display: flex; padding-inline-end: 0.9rem; border-inline-start: 4px solid transparent;
+  transition: background-color var(--t-teach) var(--ease), border-color var(--t-teach) var(--ease), color var(--t-teach) var(--ease);
+}
+.code__n { flex: none; width: 2.6em; padding-inline-end: 0.8em; text-align: right; color: var(--ink-2); user-select: none; }
+.code__text { white-space: pre; }
+/* When a step points at some lines, the rest step back (still readable) and those lines light up. */
+.code--focus .code__line { color: var(--ink-2); }
+.code--focus .code__line--lit { color: var(--ink); background: var(--accent-soft); border-inline-start-color: var(--accent); font-weight: 700; }
+.code--focus .code__line--lit .code__n { color: var(--ink); }

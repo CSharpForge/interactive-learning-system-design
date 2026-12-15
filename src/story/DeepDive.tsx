@@ -7,7 +7,7 @@ interface Quiz { q: string; a: string; b: string; c: string; answer: string; why
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null
 
-/** Extra depth below a lesson: notes, a one-question quiz, the book chapters the lesson is based on and one page to check it online. */
+/** Extra depth below a lesson: notes, a one-question quiz, the book chapters (or lettered appendices) the lesson is based on and one page to check it online. */
 export function DeepDive({ lessonId }: { lessonId: string }) {
   const { t } = useTranslation()
   const [picked, setPicked] = useState<string | null>(null)
@@ -74,7 +74,7 @@ export function DeepDive({ lessonId }: { lessonId: string }) {
                     <span>
                       <cite className="book__title"><bdi lang="en">{b.title}</bdi></cite>
                       <span className="book__meta"><bdi lang="en">{[b.authors, b.edition, b.year].filter(Boolean).join(' · ')}</bdi></span>
-                      <span className="book__chapter">{t('deeper.chapter', { n: r.chapter })} <bdi lang="en">{b.chapters[r.chapter]}</bdi></span>
+                      <span className="book__chapter">{t(typeof r.chapter === 'number' ? 'deeper.chapter' : 'deeper.appendix', { n: r.chapter })} <bdi lang="en">{b.chapters[r.chapter]}</bdi></span>
                     </span>
                     <span className="sr-only"> ({t('deeper.newTab')})</span>
                   </a>

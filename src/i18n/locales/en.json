@@ -235,7 +235,8 @@
     "books": "Based on these books",
     "chapter": "Chapter {{n}}:",
     "sources": "Check it online",
-    "newTab": "opens in a new tab"
+    "newTab": "opens in a new tab",
+    "appendix": "Appendix {{n}}:"
   },
   "quiz": {
     "heading": "Check yourself",
@@ -247,5 +248,11 @@
     "openSource": "Free and open source.",
     "license": "MIT License",
     "source": "Source code on GitHub"
+  },
+  "code": {
+    "heading": "Code ({{lang}})",
+    "hint": "Highlighted lines follow the story.",
+    "label": "{{lang}} code for this lesson",
+    "lines": "Highlighted lines: {{list}}"
   }
 }
