@@ -34,13 +34,13 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Lame ducks",
+      "body": "The Site Reliability Engineering book (chapter 20) describes a lame duck state: a backend that is about to shut down keeps answering, but tells the balancer to stop sending it new work, so a planned restart loses no requests. Health checks are there for the unplanned cases."
+    },
     "a": {
       "title": "Two knobs set the blind spot",
       "body": "The check interval and the failure threshold decide how long a dead server stays in rotation. AWS target groups, for example, take a target out of service after UnhealthyThresholdCount consecutive failed checks and bring it back after HealthyThresholdCount successes."
-    },
-    "b": {
-      "title": "Check the right thing",
-      "body": "A check that only confirms a port is open can pass while the app is broken. Kubernetes separates readiness (can it take traffic?) from liveness (should it be restarted?) for this reason."
     }
   },
   "quiz": {

@@ -64,6 +64,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Retries make it worse",
+      "body": "The Site Reliability Engineering book (chapter 22) lists defences against cascading failures: limit retries, give every request a deadline, shed load and degrade gracefully. It explains how retrying a struggling backend adds load exactly when it can least take it, which is the gap a breaker closes."
+    },
     "a": {
       "title": "Three states",
       "body": "Martin Fowler describes a breaker that is closed (calls pass), open (calls fail immediately) and half-open (a test call decides whether to close again). Tuning the failure threshold and the wait before the test matters."

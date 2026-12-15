@@ -52,9 +52,13 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Expiry or invalidation",
+      "body": "Designing Data-Intensive Applications (chapter 11) describes another way to keep a cache fresh: capture every change from the database (change data capture) and apply it to the cache, so entries change when the data changes instead of when a timer runs out. A TTL is still a useful safety net."
+    },
     "a": {
       "title": "TTLs are built in",
-      "body": "Caches such as Redis let you set a time to live on a key, after which it is removed automatically. HTTP has its own version: the max-age directive of Cache-Control."
+      "body": "Caches such as Redis let you set a time to live on a key, after which the key is removed automatically."
     },
     "b": {
       "title": "Match the TTL to the data",

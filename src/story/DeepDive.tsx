@@ -1,13 +1,13 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { SOURCES } from '../lessons/sources'
+import { BOOKS, READING, SOURCES, type Book } from '../lessons/sources'
 
 interface Item { title: string; body: string }
 interface Quiz { q: string; a: string; b: string; c: string; answer: string; why: string }
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null
 
-/** Extra depth below a lesson: real-world notes, a one-question quiz and the official sources the facts were checked against. */
+/** Extra depth below a lesson: notes, a one-question quiz, the book chapters the lesson is based on and one page to check it online. */
 export function DeepDive({ lessonId }: { lessonId: string }) {
   const { t } = useTranslation()
   const [picked, setPicked] = useState<string | null>(null)
@@ -17,7 +17,8 @@ export function DeepDive({ lessonId }: { lessonId: string }) {
   const items = isObject(deeper) ? (Object.values(deeper) as Item[]) : []
   const q = isObject(quiz) ? (quiz as unknown as Quiz) : null
   const sources = SOURCES[lessonId] ?? []
-  if (items.length === 0 && !q && sources.length === 0) return null
+  const reading = READING[lessonId] ?? []
+  if (items.length === 0 && !q && sources.length === 0 && reading.length === 0) return null
 
   return (
     <section className="card deeper" aria-labelledby={`deeper-${lessonId}`}>
@@ -58,6 +59,29 @@ export function DeepDive({ lessonId }: { lessonId: string }) {
               <button type="button" className="btn quiz__again" onClick={() => setPicked(null)}>{t('quiz.again')}</button>
             </div>
           )}
+        </div>
+      )}
+
+      {reading.length > 0 && (
+        <div className="deeper__block">
+          <h3 className="deeper__heading">{t('deeper.books')}</h3>
+          <ul className="sources sources--books">
+            {reading.map((r) => {
+              const b: Book = BOOKS[r.book]
+              return (
+                <li key={`${r.book}-${r.chapter}`}>
+                  <a href={r.url ?? b.url} target="_blank" rel="noopener noreferrer">
+                    <span>
+                      <cite className="book__title"><bdi lang="en">{b.title}</bdi></cite>
+                      <span className="book__meta"><bdi lang="en">{[b.authors, b.edition, b.year].filter(Boolean).join(' · ')}</bdi></span>
+                      <span className="book__chapter">{t('deeper.chapter', { n: r.chapter })} <bdi lang="en">{b.chapters[r.chapter]}</bdi></span>
+                    </span>
+                    <span className="sr-only"> ({t('deeper.newTab')})</span>
+                  </a>
+                </li>
+              )
+            })}
+          </ul>
         </div>
       )}
 

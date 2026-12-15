@@ -52,6 +52,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Cold caches spread failures",
+      "body": "The Site Reliability Engineering book (chapter 22, on cascading failures) warns that an empty or cold cache sends a sudden wave of requests to the backends behind it. If they were sized for the cached load, they overload, and the failure spreads to everything that shares them."
+    },
     "a": {
       "title": "Three common defences",
       "body": "Let one request rebuild while others wait (a lock or lease), add a little random jitter to expiry times so entries do not all expire together, and refresh popular entries shortly before they expire."

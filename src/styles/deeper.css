@@ -32,3 +32,10 @@
 @keyframes deeper-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes quiz-pop { 0% { transform: scale(0.97); } 50% { transform: scale(1.03); } 100% { transform: none; } }
 @keyframes quiz-shake { 20%, 60% { transform: translateX(-5px); } 40%, 80% { transform: translateX(5px); } }
+
+/* book references: title, authors and year, then the chapter */
+.sources--books a { align-items: flex-start; padding-block: 0.35rem; text-decoration: none; }
+.sources--books a > span:first-child { display: grid; gap: 0.1rem; }
+.book__title { font-style: normal; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.book__meta { font-size: 0.85rem; color: var(--ink-2); }
+.book__chapter { font-family: var(--mono); font-size: 0.8rem; color: var(--ink-2); }

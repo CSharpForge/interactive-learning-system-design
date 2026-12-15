@@ -67,6 +67,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Name your load parameters",
+      "body": "Designing Data-Intensive Applications (chapter 1) suggests describing load with a few numbers, such as requests per second or the ratio of reads to writes, and then asking what happens to each part of the system when one of them grows. That is exactly the question this sandbox lets you try."
+    },
     "a": {
       "title": "Cascading failures",
       "body": "Google's SRE book explains how overload in one part pushes work onto others, which then overload too. Load shedding, sensible timeouts and capacity planning are the main defences."

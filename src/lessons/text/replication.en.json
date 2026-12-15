@@ -68,9 +68,13 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Leaders, followers and semi-synchronous",
+      "body": "Designing Data-Intensive Applications (chapter 5) calls the primary the leader and the replicas followers. It notes that making every follower synchronous is impractical: one unavailable follower would stop all writes. A common setup is semi-synchronous: one follower is synchronous and the others are asynchronous."
+    },
     "a": {
-      "title": "A middle road exists",
-      "body": "Many databases offer options between the two extremes, such as waiting for one replica instead of all. PostgreSQL documents that asynchronous shipping leaves a window for data loss on a primary failure, and synchronous commit closes it at a cost in latency."
+      "title": "How PostgreSQL does it",
+      "body": "PostgreSQL documents that asynchronous log shipping leaves a window in which a primary failure loses data, and that synchronous replication closes it at a cost in write latency."
     },
     "b": {
       "title": "Replicas help reads too",

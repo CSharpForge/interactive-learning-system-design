@@ -232,7 +232,9 @@
   },
   "deeper": {
     "heading": "Go deeper",
-    "sources": "Checked against",
+    "books": "Based on these books",
+    "chapter": "Chapter {{n}}:",
+    "sources": "Check it online",
     "newTab": "opens in a new tab"
   },
   "quiz": {

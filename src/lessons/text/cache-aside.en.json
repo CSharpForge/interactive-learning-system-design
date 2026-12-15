@@ -64,6 +64,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Keeping the cache in sync is your job",
+      "body": "Designing Data-Intensive Applications (chapter 1) points out that when the application manages a cache next to the database, keeping the two in sync is the application's responsibility. Chapter 11 shows why writing to both from the app can leave them disagreeing: two writers racing, or a crash between the two writes."
+    },
     "a": {
       "title": "The app owns the cache logic",
       "body": "In cache-aside the application checks the cache, loads from the database on a miss and writes the result back. Microsoft's pattern guide notes that many caches do not do this for you, and that you must handle stale data."

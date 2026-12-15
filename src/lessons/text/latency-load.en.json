@@ -46,6 +46,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Look at percentiles, not averages",
+      "body": "Designing Data-Intensive Applications (chapter 1) treats response time as a spread of values, not one number: report the median and high percentiles such as p95 and p99. Near the knee, time spent queueing is what makes the slowest requests so slow, because one slow request holds up those waiting behind it."
+    },
     "a": {
       "title": "Why the curve bends",
       "body": "When requests arrive at random, they sometimes land together and have to queue. Queueing theory shows waiting time growing sharply as utilisation approaches 100%, which is why systems feel fine and then suddenly do not."

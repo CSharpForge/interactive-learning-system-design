@@ -56,6 +56,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "What Google found inside a datacenter",
+      "body": "The Site Reliability Engineering book (chapter 20) compares simple round robin, least-loaded round robin (fewest active requests) and weighted round robin, where each backend reports its capacity. Counting active requests can mislead: a broken backend that fails requests very fast looks idle and attracts even more traffic. Weighted round robin worked best for them."
+    },
     "a": {
       "title": "Least connections counts connections, not size",
       "body": "NGINX describes least-connected as sending the next request to the server with the fewest active connections. It tracks how many requests are open, not how big each one is, so very uneven jobs can still skew it."

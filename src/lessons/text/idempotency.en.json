@@ -46,9 +46,9 @@
     }
   },
   "deeper": {
-    "a": {
-      "title": "Stripe's version",
-      "body": "Stripe saves the status code and body of the first request made with a given idempotency key, and returns the same response when it is retried, even for errors. Keys can be up to 255 characters and may be removed after at least 24 hours."
+    "book": {
+      "title": "An ID that travels end to end",
+      "body": "Designing Data-Intensive Applications (chapter 12) walks through a payment-like example: the client creates a unique ID for each operation and sends it with every retry, and the database refuses a second operation with the same ID. The ID has to travel from the client all the way to the database, because a retry can start at any layer in between."
     },
     "b": {
       "title": "Which HTTP methods are naturally safe",

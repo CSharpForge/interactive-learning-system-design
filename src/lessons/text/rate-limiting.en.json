@@ -55,9 +55,13 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Quotas per customer",
+      "body": "The Site Reliability Engineering book (chapter 21) describes giving each customer a quota so one client cannot use up a shared service, and having clients slow themselves down when the backend starts rejecting their requests. Chapter 22 adds: retry with randomized exponential backoff."
+    },
     "a": {
       "title": "Token bucket and friends",
-      "body": "A token bucket allows bursts up to its size while enforcing an average rate. Other methods count requests in fixed or sliding windows. Microsoft's rate limiting pattern guide lists these approaches and their trade-offs."
+      "body": "A token bucket allows bursts up to its size while enforcing an average rate. Other methods count requests in fixed or sliding time windows."
     },
     "b": {
       "title": "Tell clients what to do",

@@ -50,6 +50,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "How not to do it: hash mod N",
+      "body": "Designing Data-Intensive Applications (chapter 6) has a section with this very title, for the reason this lesson shows. A common fix it describes is to create many more partitions than machines from the start and move whole partitions when a machine joins. It also warns that \"consistent hashing\" is used loosely, so check what a given database really does."
+    },
     "a": {
       "title": "Virtual nodes smooth it out",
       "body": "With only a few points on the ring, shards can end up with very unequal slices. Systems such as Dynamo and Cassandra give each machine many virtual positions so load evens out, and adding a machine takes small pieces from many neighbours."

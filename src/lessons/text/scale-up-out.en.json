@@ -62,6 +62,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Up, out, and where the data lives",
+      "body": "Designing Data-Intensive Applications (chapter 1) calls these vertical scaling (a more powerful machine) and horizontal scaling (spreading load across several machines). Stateless services are easy to spread out; spreading a stateful database adds a lot of complexity, which is why many teams keep the database on one machine for as long as they can."
+    },
     "a": {
       "title": "Scale out needs stateless servers",
       "body": "Adding servers behind a balancer works best when any server can handle any request. State such as sessions or uploaded files is then kept in a shared store, not in one server's memory."

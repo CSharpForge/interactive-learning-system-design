@@ -67,6 +67,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "Drop, buffer or slow down",
+      "body": "Designing Data-Intensive Applications (chapter 11) asks what a messaging system should do when producers send faster than consumers can process: drop messages, buffer them in a queue, or apply backpressure so the producer has to wait. This lesson compares the first two."
+    },
     "a": {
       "title": "Queues need limits",
       "body": "An unbounded queue turns an overload into very long waits. Set a maximum length or age and shed work, and watch queue depth, because a backlog that keeps growing means the workers cannot keep up."

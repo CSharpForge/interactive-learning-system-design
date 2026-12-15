@@ -56,6 +56,10 @@
     }
   },
   "deeper": {
+    "book": {
+      "title": "One idea, many names",
+      "body": "Designing Data-Intensive Applications (chapter 6) calls this partitioning: a shard in MongoDB and Elasticsearch, a region in HBase, a tablet in Bigtable, a vnode in Cassandra. It compares splitting by key range (fast range scans, but hot spots) with splitting by a hash of the key (even spread, but range queries must ask every partition)."
+    },
     "a": {
       "title": "Choose the shard key carefully",
       "body": "The key decides which shard holds a record, and it is hard to change later. A good key spreads load evenly and keeps queries that belong together on one shard. Microsoft's sharding pattern covers range, hash and lookup strategies."

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import i18n from '../i18n'
 import type { Lesson, Params, Step } from '../story/types'
 import { chapters, lessons } from './index'
-import { SOURCES } from './sources'
+import { BOOKS, READING, SOURCES, WITHOUT_BOOK } from './sources'
 import { CHECKS, EDGE_MS, LIMIT_CAP, LIMIT_OTHERS, ORIGIN_MS, TRAFFIC } from './more'
 
 function combos(l: Lesson): Params[] {
@@ -153,7 +153,7 @@ describe('what the lessons teach', () => {
 })
 
 describe('lesson depth', () => {
-  it.each(lessons.map((l) => [l.id] as const))('%s has notes, a quiz and official sources', (id) => {
+  it.each(lessons.map((l) => [l.id] as const))('%s has notes, a quiz and its book chapters', (id) => {
     for (const lng of ['en', 'ar']) {
       const deeper = i18n.getResource(lng, 'translation', `lessons.${id}.deeper`) as Record<string, { title: string; body: string }>
       expect(Object.keys(deeper ?? {}).length, `${lng} deeper`).toBeGreaterThanOrEqual(2)
@@ -164,8 +164,27 @@ describe('lesson depth', () => {
     const en = i18n.getResource('en', 'translation', `lessons.${id}.quiz`) as Record<string, string>
     const ar = i18n.getResource('ar', 'translation', `lessons.${id}.quiz`) as Record<string, string>
     expect(ar.answer, 'same answer in every language').toBe(en.answer)
+    // Every lesson is based on at least one book chapter that exists, with a note saying what the book adds,
+    // unless it is listed in WITHOUT_BOOK (no book on the list covers it), when its official page must be there.
+    const reading = READING[id] ?? []
     const sources = SOURCES[id] ?? []
-    expect(sources.length).toBeGreaterThanOrEqual(1)
+    if (WITHOUT_BOOK[id]) {
+      expect(reading.length, 'listed as without a book').toBe(0)
+      expect(sources.length, 'official page').toBe(1)
+    } else {
+      expect(reading.length, 'book chapters').toBeGreaterThanOrEqual(1)
+      for (const lng of ['en', 'ar']) {
+        const note = i18n.getResource(lng, 'translation', `lessons.${id}.deeper.book`) as { title: string; body: string } | undefined
+        expect(note?.body?.trim(), `${lng} book note`).toBeTruthy()
+      }
+    }
+    for (const r of reading) {
+      const book: { chapters: Record<number, string> } = BOOKS[r.book]
+      expect(book.chapters[r.chapter], `${r.book} chapter ${r.chapter}`).toBeTruthy()
+      if (r.url) expect(r.url).toMatch(/^https:\/\//)
+    }
+    // At most one official page to check it online.
+    expect(sources.length).toBeLessThanOrEqual(1)
     for (const s of sources) expect(s.url).toMatch(/^https:\/\//)
   })
 })
