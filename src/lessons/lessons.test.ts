@@ -57,7 +57,7 @@ describe.each(lessons.map((l) => [l.id, l] as const))('story: %s', (_id, lesson)
           expect(has(`units.${mt.unit}`), `unit ${mt.unit}`).toBe(true)
         }
         const sc = s.scene
-        const named = sc.kind === 'route' ? sc.nodes : sc.kind === 'fleet' ? [sc.lb, ...sc.servers] : sc.kind === 'sequence' ? sc.actors : sc.kind === 'stack' ? sc.layers : []
+        const named = sc.kind === 'route' ? sc.nodes : sc.kind === 'fleet' ? [sc.lb, ...sc.servers] : sc.kind === 'sequence' ? sc.actors : sc.kind === 'stack' ? sc.layers : sc.kind === 'tree' ? sc.nodes : []
         for (const n of named) {
           expect(has(n.labelKey ?? `nodes.${n.id}`), `label ${n.id}`).toBe(true)
           if (n.chip) expect(has(n.chip.key), n.chip.key).toBe(true)

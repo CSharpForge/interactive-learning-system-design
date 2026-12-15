@@ -62,7 +62,8 @@
     "fleet": "Isometric map of one component connected to several others, with lanes showing where requests go.",
     "sequence": "Diagram of machines with arrows showing the messages they send each other, in order.",
     "stack": "Stack of slabs showing layers.",
-    "chart": "Chart of response time against load: flat at first, then shooting upward as the system fills up. A marker shows the current load."
+    "chart": "Chart of response time against load: flat at first, then shooting upward as the system fills up. A marker shows the current load.",
+    "tree": "Outline of a tree of objects: each row is one object, indented under the one that contains it."
   },
   "chart": {
     "load": "Load (% of capacity)",

@@ -177,3 +177,9 @@
 
 /* fleet scenes are wide, so their small text is set a little larger to stay readable on phones */
 .iso-scene--fleet .iso__chip text { font-size: 14px; }
+
+/* tree scene: elbow lanes along the floor, chips as large as the fleet's */
+/* Message labels are code or protocol tokens, never translated: keep them left-to-right on RTL pages. */
+.msg__chip text { direction: ltr; unicode-bidi: isolate; }
+.tree-lane path { fill: none; stroke-linejoin: round; }
+.iso-scene--tree .iso__chip text { font-size: 14px; }

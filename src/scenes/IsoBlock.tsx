@@ -47,13 +47,15 @@ export interface BlockProps {
   gauge?: number | null
   /** A short pill above the model, in a warning style when the node is failing. */
   note?: string
+  /** Where the name and chip go: centred below the block (default) or to its right, for compact rows. */
+  labelSide?: 'below' | 'right'
 }
 
 /** Everything a node needs: platform, 3D model, jobs piled beside it, pills, badge and labels. */
 export const GAUGE_W = 88
 export const platformExtent = (half: number) => 0.88 * (half / 0.65) * 2 * 34.64 + 6
 
-export function IsoBlock({ proj, x, y, half: S, hue, status, icon, label, chip, stack, gauge, note }: BlockProps) {
+export function IsoBlock({ proj, x, y, half: S, hue, status, icon, label, chip, stack, gauge, note, labelSide = 'below' }: BlockProps) {
   const k = S / 0.65
   const p = (dx: number, dy: number, dz: number) => proj(x + dx * k, y + dy * k, dz * k)
   const entry = (icon && MODELS[icon]) || GLYPH
@@ -117,15 +119,38 @@ export function IsoBlock({ proj, x, y, half: S, hue, status, icon, label, chip, 
         </g>
       )}
 
-      <g transform={`translate(${topPt.x} ${front.y + 20})`} className="iso__label">
-        <rect x={-w / 2} y="-15" width={w} height="30" rx="15" />
-        <text textAnchor="middle" dominantBaseline="central">{label}</text>
-      </g>
-      {chip && (
-        <g key={chip} transform={`translate(${topPt.x} ${front.y + 51})`} className="iso__chip">
-          <rect x={-cw / 2} y="-12" width={cw} height="24" rx="12" />
-          <text textAnchor="middle" dominantBaseline="central">{chip}</text>
-        </g>
+      {labelSide === 'right' ? (() => {
+        // Compact rows: the name sits beside the platform, the chip under the name.
+        const c = p(0, 0, 0)
+        const lx = c.x + R * k * 2 * 34.64 + 8
+        const ly = chip ? c.y - 13 : c.y
+        return (
+          <>
+            <g transform={`translate(${lx} ${ly})`} className="iso__label">
+              <rect x="0" y="-15" width={w} height="30" rx="15" />
+              <text x={w / 2} textAnchor="middle" dominantBaseline="central">{label}</text>
+            </g>
+            {chip && (
+              <g key={chip} transform={`translate(${lx + 4} ${ly + 29})`} className="iso__chip">
+                <rect x="0" y="-12" width={cw} height="24" rx="12" />
+                <text x={cw / 2} textAnchor="middle" dominantBaseline="central">{chip}</text>
+              </g>
+            )}
+          </>
+        )
+      })() : (
+        <>
+          <g transform={`translate(${topPt.x} ${front.y + 20})`} className="iso__label">
+            <rect x={-w / 2} y="-15" width={w} height="30" rx="15" />
+            <text textAnchor="middle" dominantBaseline="central">{label}</text>
+          </g>
+          {chip && (
+            <g key={chip} transform={`translate(${topPt.x} ${front.y + 51})`} className="iso__chip">
+              <rect x={-cw / 2} y="-12" width={cw} height="24" rx="12" />
+              <text textAnchor="middle" dominantBaseline="central">{chip}</text>
+            </g>
+          )}
+        </>
       )}
       <Badge key={status} status={status} cx={topPt.x + 34} cy={Math.max(topPt.y, p(0, 0, 0.5).y - 26) + 6} />
     </g>

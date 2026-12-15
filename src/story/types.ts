@@ -52,7 +52,15 @@ export interface ChartState {
   chip?: Chip
 }
 
-export type SceneState = RouteState | FleetState | SequenceState | StackState | ChartState
+/** A tree drawn as an outline: one node per row, indented under its parent, names to the right. */
+export interface TreeNode { id: string; parent: string | null; icon: string; hue: Hue; status: Status; chip?: Chip; labelKey?: string }
+export interface TreeState {
+  kind: 'tree'
+  /** Nodes in display order (each parent before its children). */
+  nodes: TreeNode[]
+}
+
+export type SceneState = RouteState | FleetState | SequenceState | StackState | ChartState | TreeState
 
 export interface Step {
   /** Unique within a story (React key). */

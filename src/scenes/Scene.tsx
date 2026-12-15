@@ -4,6 +4,7 @@ import { FleetScene } from './FleetScene'
 import { RouteScene } from './RouteScene'
 import { SequenceScene } from './SequenceScene'
 import { StackScene } from './StackScene'
+import { TreeScene } from './TreeScene'
 
 export function Scene({ state }: { state: SceneState }) {
   switch (state.kind) {
@@ -12,5 +13,6 @@ export function Scene({ state }: { state: SceneState }) {
     case 'sequence': return <SequenceScene state={state} />
     case 'stack': return <StackScene state={state} />
     case 'chart': return <ChartScene state={state} />
+    case 'tree': return <TreeScene state={state} />
   }
 }
