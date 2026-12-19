@@ -1,0 +1,12 @@
+# Builds the image on every push to main (shared workflow: CSharpForge/app-deploy).
+name: Build image
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**/*.md", "graphify-out/**"]
+  workflow_dispatch:
+concurrency: { group: image, cancel-in-progress: true }
+jobs:
+  image:
+    permissions: { contents: read, packages: write }
+    uses: CSharpForge/app-deploy/.github/workflows/build-image.yml@main

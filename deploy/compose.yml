@@ -1,0 +1,19 @@
+# Runs on the Docker server as /opt/ila-system-design/compose.yml, copied there by ./deploy.sh.
+# Nginx Proxy Manager forwards system-design.visualizedalgorithms.org to ila-system-design:80.
+name: ila-system-design
+services:
+  web:
+    image: ghcr.io/csharpforge/interactive-learning-system-design:${IMAGE_TAG:?set by deploy-app.sh}
+    container_name: ila-system-design
+    restart: unless-stopped
+    security_opt: [no-new-privileges:true]
+    labels:
+      com.centurylinklabs.watchtower.enable: "false"
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }
+    networks: [proxy]
+networks:
+  proxy:
+    name: nginx-proxy_default
+    external: true
