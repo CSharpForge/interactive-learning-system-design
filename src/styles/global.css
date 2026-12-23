@@ -154,6 +154,7 @@ a { color: inherit; }
 .lesson-link[aria-current='page'] { background: var(--cta); color: var(--cta-ink); box-shadow: var(--shadow-sm); font-weight: 700; }
 .lesson-link__num { font-family: var(--mono); font-weight: 700; }
 .lesson-link__done { margin-inline-start: auto; color: var(--ok); font-weight: 700; }
+.lesson-link[aria-current='page'] .lesson-link__done { color: inherit; } /* --ok disappears on the --cta background */
 
 @media (max-width: 480px) {
   .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
