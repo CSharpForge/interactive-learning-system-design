@@ -11,6 +11,9 @@ import { useTheme } from './theme'
 // Set in vite.config.ts from the package name: every app has its own public repo.
 declare const __REPO_URL__: string
 
+/** One policy covers the main site and every course on its subdomains. */
+const PRIVACY_URL = 'https://visualizedalgorithms.org/Privacy'
+
 function Logo() {
   return (
     <svg viewBox="0 0 32 32" aria-hidden="true">
@@ -158,6 +161,7 @@ export function App({ path }: { path?: string } = {}) {
         <span className="site-footer__note">{t('footer.openSource')}</span>
         <a href={`${__REPO_URL__}/blob/main/LICENSE`} rel="license">{t('footer.license')}</a>
         <a href={__REPO_URL__}>{t('footer.source')}</a>
+        <a href={PRIVACY_URL}>{t('footer.privacy')}</a>
       </footer>
     </>
   )
