@@ -248,7 +248,8 @@
   "footer": {
     "openSource": "Free and open source.",
     "license": "MIT License",
-    "source": "Source code on GitHub"
+    "source": "Source code on GitHub",
+    "privacy": "Privacy"
   },
   "code": {
     "heading": "Code ({{lang}})",

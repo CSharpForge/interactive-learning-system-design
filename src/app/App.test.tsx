@@ -43,12 +43,13 @@ describe('App', () => {
     expect(screen.getByText(/doesn't exist/)).toBeTruthy()
   })
 
-  it('links the MIT license and the source code in the footer', () => {
+  it('links the MIT license, the source code and the privacy policy in the footer', () => {
     render(<App />)
     const footer = within(screen.getByRole('contentinfo'))
     const source = footer.getByRole('link', { name: 'Source code on GitHub' }).getAttribute('href')
     expect(source).toMatch(/^https:\/\/github\.com\/CSharpForge\/interactive-learning-[a-z-]+$/)
     expect(footer.getByRole('link', { name: 'MIT License' }).getAttribute('href')).toBe(`${source}/blob/main/LICENSE`)
+    expect(footer.getByRole('link', { name: 'Privacy' }).getAttribute('href')).toBe('https://visualizedalgorithms.org/Privacy')
     const header = within(document.querySelector<HTMLElement>('.topbar')!)
     expect(header.getByRole('link', { name: 'Source code on GitHub' }).getAttribute('href')).toBe(source)
   })
