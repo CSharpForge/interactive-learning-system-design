@@ -44,7 +44,7 @@ export function CodePanel({ lang, source, lines }: Props) {
           <span className="eyebrow">{t('code.heading', { lang })}</span>
           <span className="code-card__hint">{t('code.hint')}</span>
         </summary>
-        <pre ref={preRef} className={`code ${lit.size ? 'code--focus' : ''}`} dir="ltr" tabIndex={0} aria-label={t('code.label', { lang })}>
+        <pre ref={preRef} className={`code ${lit.size ? 'code--focus' : ''}`} dir="ltr" tabIndex={0} role="group" aria-label={t('code.label', { lang })}>
           <code>
             {rows.map((row, n) => (
               <span key={n} className={`code__line ${lit.has(n + 1) ? 'code__line--lit' : ''}`} data-line={n + 1}>
